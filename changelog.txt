@@ -1,0 +1,318 @@
+Brightfix — changelog (older versions; the plugin was called OkayAgent in 2.0.0–2.4.3 and AI Site Assistant before 2.0.0)
+
+= 2.7.8 =
+
+* Comment rules: new condition "Same email, many names" (bots posting under many names with one address). Settings → Danger zone can now clear comment rules.
+
+= 2.7.7 =
+
+* Comment rules: "random letters" also catches random capitals inside words; new "Pingbacks" condition. New quick prompt "Clean up spam comments" (uses your site's language).
+
+= 2.7.6 =
+
+* Comment rules: new conditions (random letters, author name, email domains), "+ New rule", and "Clean up pending comments" for any rule.
+* The audit identifies itself as "Brightfix" when loading your pages.
+
+= 2.7.5 =
+
+* While a tab or a chat loads, the whole tab is greyed out with a loader ("Loading the last audit…"), so nothing can be clicked too early. Loading placeholders and a spinner on every action button.
+
+= 2.7.4 =
+
+* Loading placeholders: chats, the chat list and the Rules, Approvals, Suggestions and Audit tabs show where content is coming instead of an empty panel.
+* Every action button shows a spinner while it works, can't be clicked twice, and shows the seconds after 5.
+
+= 2.7.3 =
+
+* Large comment clean-ups no longer time out: each batch stops after about 12 seconds, and after a server timeout it continues with smaller batches. Nothing is done twice.
+
+= 2.7.2 =
+
+* Comment clean-up: the card shows "Save it as a rule" or "Just this once" before you approve, and the chat's Approve button asks too and runs every batch. Danish is recognised.
+
+= 2.7.1 =
+
+* Comment clean-up: approving now asks whether to keep the rule; a clean-up that ran once can still become a rule. Rule words match whole words only.
+
+= 2.7.0 =
+
+* Comment clean-up at scale: the agent writes a rule, your server checks every pending comment (no AI), you approve one card. Undo puts them back.
+* Optionally keep the rule for new comments; manage rules in the new Rules tab.
+
+= 2.6.16 =
+
+* Comments: each comment in a proposal has "Read in full" and "Open page" links, and what it says in your language.
+
+= 2.6.15 =
+
+* Comments: the agent can read visitor comments (emails, IPs and links masked) and propose marking them as spam, trashing, unapproving or approving them. You approve each change; Undo puts them back. Switch in Settings → Privacy. Administrators are asked to accept the agreement once more, because it now names comments.
+
+= 2.6.14 =
+
+* Fix: after approving changes one by one in the chat, the "waiting for approval" bar and the Approvals count could still show them. A change the AI proposes again is now marked "Replaced", and a change that is already in place is no longer proposed.
+
+= 2.6.13 =
+
+* Language: a new "Talk to me in" setting (default: your WordPress language), so the agent no longer answers in the site's language. Site changes stay in each page's language, with a language tag and "Means: …" in your language.
+* Multilingual safety: Brightfix refuses to overwrite a field that holds several languages at once (e.g. WP Multilang, qTranslate-XT), so no translation is lost.
+
+= 2.6.12 =
+
+* Chat: while "Approve all" is working, the progress panel uses the full width again; the action buttons are hidden until it's done.
+
+= 2.6.11 =
+
+* The "needs a newer PHP or WordPress" notice now appears only on the Plugins screen.
+* Readme: a blank line after every heading, so sections display correctly.
+
+= 2.6.10 =
+
+* Database queries: every table name and list of values now goes through $wpdb->prepare() (identifier placeholders), as Plugin Check asks. No change in behaviour.
+
+= 2.6.9 =
+
+* New display name: Brightfix – AI Site Agent (WordPress.org doesn't allow "WordPress" in plugin names).
+* Fixes from the official Plugin Check: "Tested up to" only in the readme, no heredoc, no forced suppress_filters.
+
+= 2.6.8 =
+* Terms of Use completed: provided by Brightfix (Egypt), governed by Egyptian law; no placeholders left. Administrators are asked to accept them once more.
+
+= 2.6.7 =
+* Chat: the "waiting for approval" bar now shows the message on top and one row of actions below (Approve all, Later all, Reject all, then "Review one by one" as a link), so buttons no longer drop to a new line one by one.
+
+= 2.6.6 =
+* Readme: GDPR / privacy FAQ (who is responsible for the data, Google's free tier, the EU/EEA/UK/Swiss rule).
+* Code review for WordPress.org: translator comments for every translatable text with placeholders, numbered placeholders, and debug logging only when WP_DEBUG is on.
+
+= 2.6.5 =
+* Chat: "⏱ Later all" next to Approve all / Reject all saves every waiting change for later in one click. Nothing changes on the site; they wait in the Approvals tab.
+
+= 2.6.4 =
+* Chats: a "＋ New chat" button in the Chats panel.
+* Suggested prompts, audit "Fix" and saved suggestions start in a new chat. If a chat is already open (or the suggestion came from an earlier chat), you choose: New chat, Continue in this chat (or where it was found), or Cancel.
+
+= 2.6.3 =
+* Settings → Agreement: "Withdraw agreement" is now a quiet link, "Stop sending to … (withdraw my acceptance)", with a calmer confirmation.
+
+= 2.6.2 =
+* While the agreement or the Terms of Use are not accepted, nothing AI-related starts: Send, Fix, Fix all and next steps do nothing (no "✓ Sent" marks), approving a change is refused (reject and undo still work), and a banner on the Assistant page links straight to Settings → Agreement.
+* The donation card on the Assistant page is gone; the "Support Brightfix" button and the thank-you line after "All done!" stay.
+
+= 2.6.1 =
+* Settings → Agreement: one "Accept all" box on top, with a short list of what it accepts and the provider links. The full statements (and accepting them one by one, "Email me a copy", "Withdraw") are folded below. Clearer wording for the age and business-use statement, so administrators are asked to accept once more.
+
+= 2.6.0 =
+* Support Brightfix: a "Support Brightfix" button in the plugin header, a "Donate" link on the Plugins screen, and a thank-you line after "Approve all" finishes ("Not now" hides it for 60 days, per administrator). Plain links to Liberapay: nothing is loaded from it. Nothing appears outside Brightfix's own pages.
+
+= 2.5.1 =
+* Contact and security e-mail added: brightfix@proton.me (Terms of Use, SECURITY.md, readme). Administrators are asked to accept the Terms once more.
+
+= 2.5.0 =
+* New name: OkayAgent is now **Brightfix** (folder and slug `brightfix`). On first activation Brightfix imports the settings, saved keys, chats, approvals, suggestions, last audit and agreement history of OkayAgent (or of AI Site Assistant), and keeps SEO titles you approved on sites without an SEO plugin. The old plugin's data is left untouched, so you can deactivate and delete it afterwards. wp-config.php constants starting with `OKAYAGENT_` or `CSA_` keep working; new ones start with `BRIGHTFIX_`. Code that used the `okayagent_*` filters needs the `brightfix_*` names.
+* Liability cap in the Terms of Use set (§12). Because the name in the Terms changed, administrators are asked to accept them once more.
+* `license.txt` (full GPL-2.0 text) added.
+
+= 2.4.3 =
+* The Terms of Use are no longer in the sidebar. Open them from Settings → Agreement or the "Terms of Use" link on the Plugins screen.
+* Terms of Use: "Who may use the Plugin" reworded and moved to section 8; sections renumbered. Administrators are asked to accept them once more.
+
+= 2.4.2 =
+* Terms of Use updated: one acceptance now covers the free plugin, future versions and any add-on. Administrators are asked to accept them once more.
+* Security policy (SECURITY.md) with a private way to report vulnerabilities.
+* Readme rewritten for the WordPress.org directory.
+
+= 2.4.1 =
+* Chat: after "Approve all" finishes, the reply's next steps appear again under the result as "What next?". Picking a step in either place uses it in both.
+
+= 2.4.0 =
+* Approvals: "Clear all" (and "Clear selected") for Applied changes. They leave the list but stay on your site; only their Undo goes. By default only changes older than 30 days are cleared. A short record (what, who approved it, when) is kept as proof.
+* Approvals: "Clear all" for Rejected, undone or failed items; these are also cleared automatically after 90 days. The Blocked list has no "Clear all" on purpose, because it is what stops the AI from suggesting those changes again.
+* "?" tips open where there is room (left/right, above/below), so they are never cut off. In the "Approve all" bar the "?" stays on the right, also while it works.
+
+= 2.3.0 =
+* Changes that can't be undone (database clean-ups) now stand out: a coloured edge and a badge, either "⚠ Can't be undone · low risk" (leftovers nothing needs, such as expired transients) or "⚠ Can't be undone · check before applying" (for example emptying old Trash for good).
+* Each clean-up explains in plain words what it means, replacing the confusing Before/After.
+* "Approve all" names each change that can't be undone, explains it, highlights its card, and lets you untick any to skip (it stays waiting). The other changes are applied as usual. The Approvals tab works the same way.
+
+= 2.2.2 =
+* Refresh buttons now show that they are working: the button dims, spins and says "Refreshing…", then a short note says "✓ Up to date (14:05) — 12 open suggestions." If it fails, the error appears next to the button instead of failing silently. This covers the Suggestions, Approvals and Chats refresh buttons.
+
+= 2.2.1 =
+* "Moved 18 item(s) to the Trash": the word Trash now opens WordPress's Trash screen for those items (in a new tab). If they are of several types (for example Posts and Pages), there is one link per Trash, with how many items each holds.
+
+= 2.2.0 =
+* "Approve all" in the chat now shows a moving progress bar while it works: "3 of 7 done", the change it is applying right now, a glow on that change's card, and "Please keep this page open". The browser asks before you leave or refresh the page while changes are being applied. The Approvals tab does the same for its bulk actions.
+* When it finishes, a green "✓ All done! 7 changes applied to your site." with an "Open the Approvals tab" button. If something couldn't be applied, or was edited on the site meanwhile, it says so in plain words.
+* The confusing "Saved-for-later and applied changes are in the Approvals tab…" text is replaced by a plain summary of what happened (applied, saved for later, rejected) and what you can do next.
+
+= 2.1.2 =
+* Chat: the "Gemini tier settings" link in the free-tier warning now opens the Gemini connection card, scrolls to "Gemini tier" and highlights it once.
+
+= 2.1.1 =
+* The Agreement card always starts collapsed, and stays collapsed once accepted. You can still open it to e-mail yourself a copy or withdraw.
+
+= 2.1.0 =
+* Settings: the agreement now has its own card, "Agreement", after Test connection. It starts collapsed and shows "Action needed" or "Accepted". The AI provider card points to it, and "Accept all of the above" ticks every box for the selected provider plus the Terms of Use in one go.
+* The Save button no longer moves: the "tick every box" hint now sits on its left and links to the Agreement card.
+* The Terms of Use open in the same tab, with "Back to Settings".
+* New OkayAgent icon (an agent's face whose smile is a check mark) in the page header and the admin menu.
+
+= 2.0.0 =
+* New name: AI Site Assistant is now **OkayAgent – AI Agent for WordPress** (folder and slug `okayagent`). Settings, saved keys, chats, approvals, suggestions, the last audit and agreement history are imported automatically from the old plugin the first time OkayAgent is activated; the old plugin's data is left untouched, so you can deactivate and delete it afterwards. wp-config.php constants with the old `CSA_` prefix keep working (new ones start with `OKAYAGENT_`).
+* Because the name in the agreement and the Terms of Use changed, every admin is asked to accept them again once.
+
+= 1.20.0 =
+* Terms of Use: the plugin's own terms (OkayAgent → Terms of Use) are now a 4th required box next to the provider's agreement. Saving settings and every AI request need both.
+* Proof of acceptance: each acceptance stores the user, e-mail, date, site, plugin version, language and a SHA-256 fingerprint of the exact text shown, plus the text itself so the fingerprint can be re-checked. "Email me a copy" sends the admin a receipt of what they accepted.
+* Approvals history: every proposal keeps a log of who proposed, approved, rejected, blocked, undid or restored it, and when.
+* Privacy tools: agreement records are included in "Export Personal Data" and kept (with an explanation) by "Erase Personal Data", because they document what was accepted.
+
+= 1.19.0 =
+* Agreement before use: Settings → AI provider now lists the provider's terms, usage policy and privacy policy, with three boxes to tick (terms; what data is sent; 18+, business use, AI can be wrong). Save stays disabled until they are ticked, and the server checks it too: a form changed in the browser's developer tools is refused, and every request to Anthropic or Google is blocked while there is no recorded agreement (who, when, which version). "Withdraw agreement" stops all AI requests at once. When the wording changes, everyone is asked again.
+* Gemini tier: say whether you use the paid or free tier. On the free tier (or "Not sure") Settings and the chat warn that Google may use what you send and human reviewers may read it. If the site looks like it is run from the EU/EEA, Switzerland or the UK (site language, store country or time zone), a red notice explains that Google allows only the paid tier there.
+* Chat: a short reminder under the message box that AI can be wrong and nothing changes without your approval.
+* Privacy: suggested privacy-policy text (Settings → Privacy → Policy Guide), and saved chats can be exported or erased with WordPress's personal-data tools.
+* An independence and trademark notice at the bottom of the plugin screens. Older changelog moved to changelog.txt.
+
+= 1.18.1 =
+* readme: "External services" (what is sent to which AI provider, with their terms and privacy links) and a "Trademarks" notice (not affiliated with Anthropic, Google, the WordPress Foundation or other named products).
+* Notices from WordPress and other plugins are shown above the plugin, outside its interface, exactly where WordPress normally puts them. The plugin no longer touches them (the notice tray from 1.18.0 is removed).
+
+= 1.18.0 =
+* Chat: the quick buttons are now labelled "Suggested prompts — optional, click one or just type your own question", can be hidden (remembered), and there are 8 more ("+ 8 more"): spam/junk pages, database clean-up, duplicate titles, missing excerpts, thin content, robots.txt & sitemap, security check, site title & tagline.
+* Refresh everywhere: Chats ↻; Approvals "↻ Refresh & re-check" re-checks every waiting change against the live site and marks each one ("✓ still valid" / "⚠ edited since it was proposed"); Suggestions ↻ Refresh; Audit ↻ Refresh next to "Last run", and after a refresh it tells you what changed ("✓ 2 fixed since the previous run · 1 new").
+* Notices from other plugins (e.g. "Purged all caches") no longer break the page header: they are collected in one tidy tray under it. The first is shown, the rest fold behind "Show N more notifications"; dismissing one brings up the next.
+
+= 1.17.0 =
+* Settings: every card starts collapsed except "AI provider", which is always open. Your open/closed choices are still remembered.
+* Dates: Approvals and Suggestions show the exact date and time next to "3 h ago". The Audit table has a sortable "First seen" column: when each issue was first noticed (kept across audit runs).
+* Danger zone: new "Clear assistant data…" lets you empty only what you choose (chats, approvals, suggestions, audit results) while keeping your settings and API keys. "Reset plugin…" still resets everything.
+
+= 1.16.0 =
+* Audit results are kept: open the Audit tab any time (after Settings, a reload, or the next day) and the last results are there, with "Last run 2 h ago" and a warning when they are more than a day old. "Run audit" refreshes them.
+* Findings you already sent to the AI are remembered: they show "Sent 3 h ago · Open chat" and the button becomes "Fix again". Reset clears the saved audit too.
+
+= 1.15.1 =
+* Settings: "Test connection" moved right above the Save button; the Danger zone (Reset) is now the last thing on the page.
+
+= 1.15.0 =
+* Our own confirmation and message dialogs everywhere (no browser pop-ups, no libraries): same design as the plugin, red style for destructive actions, a clear list of what will happen, Cancel focused first for risky actions, Esc or clicking outside cancels, keyboard stays inside the dialog. "Reset plugin" also asks you to type RESET.
+* Settings: every card can be collapsed by clicking its title (remembered in your browser), plus "Expand all / Collapse all". The Danger zone starts collapsed. If a field has an error when saving, its card opens.
+
+= 1.14.1 =
+* Settings: every toggle now says, right under it, what happens when it is on and when it is off, and the text changes as you switch it (internal-network proxy, debug log access, page fetching).
+
+= 1.14.0 =
+* Settings: "Remove saved key / token" are now red buttons that ask first and remove the secret right away (no more toggles).
+* Settings: the note about proxies ("must accept the same request body as the Anthropic Messages API…") only shows when "Proxy / gateway" is selected; "Direct" shows its own line.
+* Settings: new Danger zone with a red "Reset plugin…" button (asks first): deletes all the plugin's settings, keys, chats, approvals history, suggestions, blocked items, usage and caches, as if just installed. Changes already applied to your site stay.
+* Every red button on the Settings page asks for confirmation; "Delete all saved chats" is red too.
+* Keep chat history: "Custom…" lets you enter any number of days (1–3650) besides the list.
+
+= 1.13.0 =
+* Search in every tab: saved chats (searches inside the conversations, with a snippet of where it matched), Audit findings, Approvals and Suggestions. Several words = all must match; accents and capitals are ignored ("citta" finds "Città"). Shows "3 of 30"; Esc clears; press "/" to jump to the search box.
+* Bulk actions follow the search: "Select all", "Approve / Reject N shown" and the Audit's "Fix N shown" act only on the items you see.
+
+= 1.12.0 =
+* "?" quick info next to every group of actions (audit findings, change cards, bulk toolbars, suggestions, next steps, the waiting bar, the busy-model box): one or two lines on exactly what will happen. Hover, focus or click; Esc closes.
+* Audit: each finding says how it gets fixed ("Fixed by": the AI / the AI + you / you with steps) and the "?" gives the plan, e.g. "writes an SEO title + meta description for each page; you approve each one; Undo available". Manual items say "Get steps" instead of "Fix".
+* Audit table can be sorted by Priority, Area, Finding or Fixed by (click a header; click again to reverse).
+* Approvals: Sort by newest, oldest, type of change or name. Suggestions: Sort by priority, newest, oldest, type or name.
+* Suggestions: the Open list can be collapsed (like Done and Blocked).
+
+= 1.11.1 =
+* Approvals: "Waiting for approval" can be collapsed like the other sections (open by default; your choice is kept while you work).
+
+= 1.11.0 =
+* New look (UI/UX Pro Max): one standalone, scope-isolated stylesheet (assets/okayagent-admin.css, every rule under .okayagent-ui) with design tokens, SaaS-style cards, pill tabs, iOS-style toggle switches for checkboxes, choice cards for radios, clean "table" findings and before/after views, visible focus rings, 150-200 ms transitions, reduced-motion support and a sticky save bar.
+* Settings page grouped into cards: AI provider, Gemini connection, Claude connection, Behaviour & limits, Privacy & chat history, Test connection. All field names, the options.php action and the Settings-API nonce are unchanged, so saved settings are kept.
+
+= 1.10.0 =
+* Audit: every finding has "Fix" (the AI checks it and prepares the changes → Approvals; manual parts → Suggestions) and "⏱ Later" (save to Suggestions). "Fix all N" sends all real findings, most important first, to a new chat. Findings are ranked high → info. The old "Ask AI to prioritize & fix" button is replaced by these.
+
+= 1.9.0 =
+* Approvals: tick boxes + "Select all", and Approve / Reject / Undo selected; "Approve all" and "Reject all". Hundreds at once are sent in chunks; each approval is still re-checked first and changed items are skipped (with the reason).
+* Rejected list: Restore (back to waiting), Delete (permanently), or "Don't suggest again" → Blocked list. The AI cannot propose a blocked change again (for the Trash: per post). Unblock any time; blocked items are kept until you unblock or delete them.
+* Chat: "Reject all" next to "Approve all".
+* Suggestions: "Dismiss" is now "Don't suggest again" and shows in a Blocked group with Unblock (same idea as Approvals).
+
+= 1.8.0 =
+* New Suggestions tab: whatever the AI notices but doesn't change right away (placeholder content, where spam comes from, theme/plugin/server problems, decisions for you) is saved there instead of being lost in the chat. Each one has a priority, the related pages, and either "Ask AI to fix" (prepares the changes → Approvals) or step-by-step manual instructions with "Mark done". Dismiss hides it for good; the same issue is never added twice.
+* ⏱ Later on a next step now saves it to Suggestions (existing saved steps are moved there automatically).
+* The Actions tab is renamed Approvals: only real changes waiting for your OK, plus applied/rejected history.
+* The chat shows a line for every saved suggestion ("Saved to Suggestions: …").
+
+= 1.7.0 =
+* When the model is busy or over its limit, the chat suggests other available models (same family and fast ones first; never one that was just busy or that Google refused). Apply saves it in Settings and retries the same request; Decline keeps your model. Nothing is switched automatically.
+* Switching Gemini model in the middle of a chat keeps working (thought signatures from the previous model are replaced by Google's documented placeholder).
+
+= 1.6.2 =
+* Fix (Gemini): after the AI used a tool without arguments (e.g. get site info), the next step failed with "Invalid JSON payload … Unknown name \"args\" … cannot start list". The replayed call now keeps args as {}. Saved chats that hit this error can simply be continued.
+
+= 1.6.1 =
+* Wording: texts shown for both providers (Privacy, notices, page-fetch user agent) now say "the AI" instead of "Claude"; the Privacy note says where data goes for each provider.
+
+= 1.6.0 =
+* Saved chats: every chat is stored in the site database and reopens after a reload. Chat list with delete per chat; Settings → "Keep chat history" (default 7 days, or don't save) and "Delete all saved chats".
+* ⏱ Later: save any suggested next step, or any proposed change, for later. Everything waiting is in the new Actions tab.
+* Check & apply: before applying, the plugin re-checks the live site (page still exists, not edited by hand since, SEO plugin unchanged, spam already removed). If something changed: Apply anyway, or ask the AI to redo it.
+* Actions tab (was Proposals): To do / Applied (undo) / Rejected, with age and a link to the chat each item came from.
+* All in One SEO: titles and meta descriptions are now written to AIOSEO (through AIOSEO's own API), read back for the AI and the audit, and can be undone.
+* After an SEO change the page cache is purged (LiteSpeed, WP Rocket, W3TC, WP Super Cache).
+= 1.5.0 =
+* Clickable next-step buttons at the end of every reply.
+* The AI proposes fixes right away instead of asking permission (proposals still need your approval).
+* New: move spam/junk posts and pages to the Trash (reversible; Undo restores the original status).
+* Knows when it runs on a staging copy: noindex and disabled emails/backups there are not reported as problems.
+= 1.4.0 =
+* If the AI says it proposed a change but didn't actually create it, the plugin automatically asks it to create the proposal, so the Approve button appears.
+* New "N changes waiting for your approval" bar under replies, with Approve all / Review one by one.
+* Proposals tab: "Approve all pending" button.
+= 1.3.7 =
+* Gemini: models Google refuses for your key (e.g. "no longer available to new users") are remembered and removed from the dropdown and suggestions; image models (e.g. Nano Banana) are no longer listed; the failing model is never suggested back.
+= 1.3.6 =
+* Test connection: a dropped connection counts as a failed attempt and is retried, instead of stopping the test.
+= 1.3.5 =
+* Test connection shows "attempt 1 of 3" progress and a clear "gave up after 3 attempts" line.
+= 1.3.4 =
+* Test connection shows a live, step-by-step log: settings checks, the test message with a seconds counter, and visible retries with a countdown when the AI service is busy (up to 3 attempts).
+* Chat shows what the AI is doing and the elapsed time.
+= 1.3.3 =
+* Fixed "Failed to fetch": the screens always call the site on the same address as the admin page, and fall back to the ?rest_route= address if /wp-json is blocked. Clear explanation if the site still can't be reached.
+= 1.3.2 =
+* Renamed to "OkayAgent" (it now supports Claude and Gemini). Settings, keys and proposals are kept.
+= 1.3.1 =
+* Gemini: automatic retry when Google reports high demand / server errors; clearer "model busy" message.
+* Gemini: removed the false "key should start with AIza" warning (Google issues other key formats too).
+
+= 1.3.0 =
+* Added: Gemini (Google) as an alternative AI provider. Choose "AI provider" in Settings; Claude settings are kept. Needs a Gemini API key from Google AI Studio (free tier available; a Gemini app subscription does not include API access). Live Gemini model list, same tools and approval flow, Effort mapped to Gemini thinking levels (Extra/Max → high), thought signatures replayed as Gemini requires, clear error messages (bad key, quota/free tier, model, region). Key can also be set with define( 'OKAYAGENT_GEMINI_API_KEY', '...' ).
+* Test connection only suggests models when the model is actually the problem.
+
+= 1.2.0 =
+* Added: Effort (Model default / Low / Medium / High / Extra / Max), sent as output_config.effort. Default Medium (recommended for this tool-heavy assistant). Levels each model supports come live from the Models API: unsupported levels are greyed out and requests fall back to the nearest supported level; models without effort get no parameter. If an endpoint rejects effort, the request is retried without it automatically.
+* Added: per-chat effort picker next to Send.
+* The response-token limit is raised automatically for High/Extra/Max (thinking counts toward it), never above the model's maximum.
+* Fixed: thinking blocks from adaptive-thinking models are now sent back unchanged during tool use, as the API requires.
+
+= 1.1.3 =
+* Model is now a dropdown filled live from the Models API (GET /v1/models, all pages): new models appear and retired ones disappear automatically. Cached 6 hours, with a Refresh button; reloads when you change key/workspace/proxy. Deprecated models are grouped and show their retirement date. If your saved model is removed, it is flagged and an admin warning appears. "Other model ID…" remains for gateways that don't list models.
+* Chat never asks for more output tokens than the selected model supports.
+
+= 1.1.2 =
+* Added: optional Workspace ID (sent as anthropic-workspace-id) for API keys that are not scoped to a single workspace, with a specific hint in Test connection. Also settable via define( 'OKAYAGENT_WORKSPACE_ID', 'wrkspc_...' ).
+
+= 1.1.1 =
+* Test connection now tests the unsaved form values and shows step-by-step diagnostics with fixes; lists the gateway's models when the model name is wrong.
+* Proxy: option for gateways on an internal network (previously blocked with a vague "A valid URL was not provided" error), choice of token header (Bearer, x-api-key or custom), base URLs auto-completed to /v1/messages, detection of OpenAI-format endpoints.
+* Settings: shows which key/token is saved (masked hint), Show/Hide for secrets, Required/Optional labels per mode.
+* Clearer error messages in chat, with a link to Test connection.
+
+= 1.1.0 =
+* Fixed: API key lost on first settings save.
+* Fixed: chat could break permanently after a reply was cut off mid tool call.
+* Changed: agent loop runs one step per request (no more host timeouts on long tasks).
+* Added: conflict detection before approve/undo, atomic approvals, stuck-row recovery, proposals table, token budget, prompt caching, history compaction.
+* Fixed: false audit findings (robots.txt AI-bot rules, CDN caching, Arabic/multibyte lengths and word counts, lazy-loading the LCP image).
+* Security: SSRF hardening for proxy and page fetch, multisite capability, log masking, tools limited to public content types, title escaping.
+* Performance: cached and time-boxed audit, bounded DB queries, no admin-wide asset or query overhead.

@@ -1,0 +1,3640 @@
+/*
+ * Brightfix — admin UI (UI/UX Pro Max, WordPress edition)
+ * Standalone and scope-isolated: every rule lives under `.brightfix-ui`, so nothing leaks into
+ * the rest of wp-admin. `.wp-core-ui .brightfix-ui …` is used where WordPress core button and
+ * form styles would otherwise win on specificity.
+ */
+
+/* ------------------------------------------------------------------ tokens */
+
+.brightfix-ui {
+	--primary: #4f46e5;
+	--primary-hover: #4338ca;
+	--primary-soft: #eef2ff;
+	--primary-ink: #3730a3;
+	--bg-page: #f8fafc;
+	--bg-card: #ffffff;
+	--bg-muted: #f8fafc;
+	--bg-hover: #f1f5f9;
+	--border-color: #e2e8f0;
+	--border-strong: #cbd5e1;
+	--text-main: #0f172a;
+	--text-body: #334155;
+	--text-muted: #64748b;
+	--success: #16a34a;
+	--success-ink: #166534;
+	--success-soft: #f0fdf4;
+	--warn: #d97706;
+	--warn-ink: #92400e;
+	--warn-soft: #fffbeb;
+	--danger: #dc2626;
+	--danger-ink: #991b1b;
+	--danger-soft: #fef2f2;
+	--violet: #7c3aed;
+	--violet-soft: #f5f3ff;
+	--radius: 10px;
+	--radius-sm: 6px;
+	--radius-pill: 999px;
+	--shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+	--shadow-md: 0 4px 14px rgba(15, 23, 42, 0.08);
+	--focus-ring: 0 0 0 3px rgba(79, 70, 229, 0.35);
+	--ease: 160ms ease;
+	--font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+	--mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+	max-width: 1180px;
+	color: var(--text-body);
+	font-family: var(--font);
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+.brightfix-ui *,
+.brightfix-ui *::before,
+.brightfix-ui *::after {
+	box-sizing: border-box;
+}
+
+.brightfix-ui [hidden] {
+	display: none !important;
+}
+
+.brightfix-ui h1,
+.brightfix-ui h2,
+.brightfix-ui h3,
+.brightfix-ui h4 {
+	color: var(--text-main);
+	font-family: var(--font);
+}
+
+.brightfix-ui code,
+.brightfix-ui pre {
+	font-family: var(--mono);
+}
+
+.brightfix-ui a {
+	color: var(--primary);
+	transition: color var(--ease);
+}
+
+.brightfix-ui a:hover {
+	color: var(--primary-hover);
+}
+
+.brightfix-ui .description,
+.brightfix-ui p.description {
+	color: var(--text-muted);
+	font-size: 13px;
+	font-style: normal;
+	margin: 6px 0 0;
+}
+
+/* ----------------------------------------------------------- focus rings */
+
+.brightfix-ui a:focus-visible,
+.brightfix-ui button:focus-visible,
+.brightfix-ui input:focus-visible,
+.brightfix-ui select:focus-visible,
+.brightfix-ui textarea:focus-visible,
+.brightfix-ui summary:focus-visible,
+.wp-core-ui .brightfix-ui .button:focus-visible {
+	outline: 2px solid transparent;
+	box-shadow: var(--focus-ring);
+}
+
+/* -------------------------------------------------------------- page head */
+
+.brightfix-ui .brightfix-page-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	flex-wrap: wrap;
+	margin: 18px 0 18px;
+}
+
+.brightfix-ui .brightfix-page-title {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.brightfix-ui .brightfix-page-head h1 {
+	margin: 0;
+	padding: 0;
+	font-size: 22px;
+	font-weight: 650;
+	line-height: 1.25;
+}
+
+.brightfix-ui .brightfix-page-sub {
+	margin: 2px 0 0;
+	color: var(--text-muted);
+	font-size: 13px;
+}
+
+.brightfix-ui .brightfix-logo {
+	flex: 0 0 36px;
+	width: 36px;
+	height: 36px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 10px;
+	background: linear-gradient(135deg, var(--primary) 0%, var(--violet) 100%);
+	box-shadow: var(--shadow-md);
+}
+
+.brightfix-ui .brightfix-logo svg {
+	display: block;
+}
+
+/* ---------------------------------------------------------------- buttons */
+
+.wp-core-ui .brightfix-ui .button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	min-height: 34px;
+	padding: 0 14px;
+	border: 1px solid var(--border-strong);
+	border-radius: var(--radius-sm);
+	background: var(--bg-card);
+	color: var(--text-main);
+	font-family: var(--font);
+	font-size: 13px;
+	font-weight: 550;
+	line-height: 1;
+	text-decoration: none;
+	box-shadow: var(--shadow);
+	cursor: pointer;
+	transition: background-color var(--ease), border-color var(--ease), color var(--ease), box-shadow var(--ease), transform var(--ease);
+}
+
+.wp-core-ui .brightfix-ui .button:hover {
+	background: var(--bg-hover);
+	border-color: var(--text-muted);
+	color: var(--text-main);
+}
+
+.wp-core-ui .brightfix-ui .button:active {
+	transform: translateY(1px);
+}
+
+.wp-core-ui .brightfix-ui .button:focus {
+	outline: none;
+	box-shadow: var(--shadow);
+}
+
+.wp-core-ui .brightfix-ui .button:focus-visible {
+	box-shadow: var(--focus-ring);
+}
+
+.wp-core-ui .brightfix-ui .button-primary {
+	background: var(--primary);
+	border-color: var(--primary);
+	color: #ffffff;
+}
+
+.wp-core-ui .brightfix-ui .button-primary:hover,
+.wp-core-ui .brightfix-ui .button-primary:focus {
+	background: var(--primary-hover);
+	border-color: var(--primary-hover);
+	color: #ffffff;
+}
+
+.wp-core-ui .brightfix-ui .button-small {
+	min-height: 28px;
+	padding: 0 10px;
+	font-size: 12px;
+}
+
+.wp-core-ui .brightfix-ui .button:disabled,
+.wp-core-ui .brightfix-ui .button[disabled] {
+	opacity: 0.5;
+	cursor: not-allowed;
+	transform: none;
+	box-shadow: none;
+}
+
+.wp-core-ui .brightfix-ui .button-primary:disabled,
+.wp-core-ui .brightfix-ui .button-primary[disabled] {
+	background: var(--primary) !important;
+	border-color: var(--primary) !important;
+	color: #ffffff !important;
+}
+
+.wp-core-ui .brightfix-ui .button.brightfix-danger {
+	color: var(--danger-ink);
+	border-color: #fecaca;
+	background: var(--bg-card);
+}
+
+.wp-core-ui .brightfix-ui .button.brightfix-danger:hover {
+	background: var(--danger-soft);
+	border-color: var(--danger);
+	color: var(--danger-ink);
+}
+
+.brightfix-ui .button-link,
+.wp-core-ui .brightfix-ui .button-link {
+	padding: 0;
+	border: 0;
+	background: none;
+	box-shadow: none;
+	color: var(--primary);
+	font: inherit;
+	font-weight: 550;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+	cursor: pointer;
+	transition: color var(--ease);
+}
+
+.brightfix-ui .button-link:hover {
+	color: var(--primary-hover);
+}
+
+.wp-core-ui .brightfix-ui .brightfix-linkbtn {
+	min-height: 0;
+	padding: 0;
+	font-size: 12px;
+}
+
+.brightfix-ui .brightfix-ml {
+	margin-left: 8px !important;
+}
+
+/* ---------------------------------------------------------- form controls */
+
+.brightfix-ui input[type="text"],
+.brightfix-ui input[type="url"],
+.brightfix-ui input[type="password"],
+.brightfix-ui input[type="number"],
+.brightfix-ui input[type="search"],
+.brightfix-ui select,
+.brightfix-ui textarea {
+	min-height: 38px;
+	padding: 7px 11px;
+	border: 1px solid var(--border-strong);
+	border-radius: var(--radius-sm);
+	background-color: var(--bg-card);
+	color: var(--text-main);
+	font-family: var(--font);
+	font-size: 14px;
+	line-height: 1.4;
+	box-shadow: none;
+	transition: border-color var(--ease), box-shadow var(--ease);
+}
+
+.brightfix-ui select {
+	padding-right: 32px;
+}
+
+.brightfix-ui input[type="number"] {
+	max-width: 160px;
+}
+
+.brightfix-ui input:hover,
+.brightfix-ui select:hover,
+.brightfix-ui textarea:hover {
+	border-color: var(--text-muted);
+}
+
+.brightfix-ui input:focus,
+.brightfix-ui select:focus,
+.brightfix-ui textarea:focus {
+	border-color: var(--primary);
+	outline: 2px solid transparent;
+	box-shadow: var(--focus-ring);
+}
+
+.brightfix-ui .regular-text {
+	width: 100%;
+	max-width: 30rem;
+}
+
+/* Plain checkboxes (bulk selection) and radios */
+.brightfix-ui input[type="checkbox"]:not(.brightfix-switch input),
+.brightfix-ui input[type="radio"] {
+	accent-color: var(--primary);
+}
+
+.brightfix-ui input[type="checkbox"].brightfix-pick,
+.brightfix-ui input[type="checkbox"].brightfix-pick-all {
+	width: 18px;
+	height: 18px;
+	margin: 0;
+	border: 1.5px solid var(--border-strong);
+	border-radius: 4px;
+	cursor: pointer;
+}
+
+/* iOS-style toggle switch: the real checkbox stays in the form (same name/value),
+   it is only visually replaced by the track. */
+.brightfix-ui .brightfix-switch {
+	position: relative;
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	margin: 0 0 12px;
+	cursor: pointer;
+	color: var(--text-body);
+}
+
+.brightfix-ui .brightfix-switch.brightfix-ml {
+	display: inline-flex;
+	margin: 0 0 0 12px !important;
+	vertical-align: middle;
+}
+
+.brightfix-ui .brightfix-switch input[type="checkbox"] {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: 0;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.brightfix-ui .brightfix-switch-ui {
+	position: relative;
+	flex: 0 0 40px;
+	width: 40px;
+	height: 22px;
+	margin-top: 1px;
+	border-radius: var(--radius-pill);
+	background: var(--border-strong);
+	transition: background-color var(--ease), box-shadow var(--ease);
+}
+
+.brightfix-ui .brightfix-switch-ui::after {
+	content: "";
+	position: absolute;
+	top: 2px;
+	left: 2px;
+	width: 18px;
+	height: 18px;
+	border-radius: 50%;
+	background: #ffffff;
+	box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
+	transition: transform var(--ease);
+}
+
+.brightfix-ui .brightfix-switch:hover .brightfix-switch-ui {
+	background: #94a3b8;
+}
+
+.brightfix-ui .brightfix-switch input:checked + .brightfix-switch-ui {
+	background: var(--primary);
+}
+
+.brightfix-ui .brightfix-switch input:checked + .brightfix-switch-ui::after {
+	transform: translateX(18px);
+}
+
+.brightfix-ui .brightfix-switch input:focus-visible + .brightfix-switch-ui {
+	box-shadow: var(--focus-ring);
+}
+
+.brightfix-ui .brightfix-switch input:disabled + .brightfix-switch-ui {
+	opacity: 0.5;
+}
+
+.brightfix-ui .brightfix-switch-text {
+	font-size: 14px;
+	line-height: 1.45;
+}
+
+/* Radio choices as selectable cards (provider, connection type). */
+.brightfix-ui .brightfix-choice {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	min-width: 220px;
+	margin: 0 10px 10px 0;
+	padding: 12px 16px;
+	border: 1px solid var(--border-color);
+	border-radius: var(--radius);
+	background: var(--bg-card);
+	color: var(--text-main);
+	font-weight: 550;
+	cursor: pointer;
+	transition: border-color var(--ease), background-color var(--ease), box-shadow var(--ease);
+}
+
+.brightfix-ui .brightfix-choice:hover {
+	border-color: var(--border-strong);
+	background: var(--bg-muted);
+}
+
+.brightfix-ui .brightfix-choice input[type="radio"] {
+	margin: 0;
+}
+
+.brightfix-ui .brightfix-choice:has(input:checked) {
+	border-color: var(--primary);
+	background: var(--primary-soft);
+	box-shadow: 0 0 0 1px var(--primary) inset;
+}
+
+.brightfix-ui .brightfix-choice:has(input:focus-visible) {
+	box-shadow: var(--focus-ring);
+}
+
+/* -------------------------------------------------- settings: card sections */
+
+.brightfix-ui .brightfix-settings-form {
+	display: grid;
+	gap: 18px;
+}
+
+.brightfix-ui .brightfix-section {
+	border: 1px solid var(--border-color);
+	border-radius: var(--radius);
+	background: var(--bg-card);
+	padding: 24px;
+	box-shadow: var(--shadow);
+	margin: 0 0 18px;
+}
+
+.brightfix-ui .brightfix-settings-form .brightfix-section {
+	margin: 0;
+}
+
+.brightfix-ui .brightfix-section-head {
+	margin: 0 0 8px;
+	padding-bottom: 14px;
+	border-bottom: 1px solid var(--border-color);
+}
+
+.brightfix-ui .brightfix-section-head h2 {
+	margin: 0;
+	font-size: 16px;
+	font-weight: 650;
+}
+
+.brightfix-ui .brightfix-section-head p {
+	margin: 4px 0 0;
+	color: var(--text-muted);
+	font-size: 13px;
+}
+
+.brightfix-ui .brightfix-field {
+	display: grid;
+	grid-template-columns: minmax(180px, 240px) minmax(0, 1fr);
+	gap: 8px 28px;
+	padding: 18px 0;
+	border-bottom: 1px solid var(--border-color);
+}
+
+.brightfix-ui .brightfix-fields > .brightfix-field:last-child {
+	border-bottom: 0;
+	padding-bottom: 4px;
+}
+
+.brightfix-ui .brightfix-field-label {
+	padding-top: 8px;
+	color: var(--text-main);
+	font-weight: 600;
+	font-size: 14px;
+}
+
+.brightfix-ui .brightfix-field-label label {
+	color: inherit;
+	font-weight: inherit;
+}
+
+.brightfix-ui .brightfix-field-control {
+	min-width: 0;
+}
+
+.brightfix-ui .brightfix-field-control > p:first-child {
+	margin-top: 8px;
+}
+
+.brightfix-ui .brightfix-req,
+.brightfix-ui .brightfix-opt {
+	display: inline-block;
+	margin-top: 6px;
+	padding: 1px 8px;
+	border-radius: var(--radius-pill);
+	font-size: 11px;
+	font-weight: 600;
+}
+
+.brightfix-ui .brightfix-req {
+	background: var(--danger-soft);
+	color: var(--danger-ink);
+}
+
+.brightfix-ui .brightfix-opt {
+	background: var(--bg-hover);
+	color: var(--text-muted);
+}
+
+.brightfix-ui .brightfix-secret {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	max-width: 34rem;
+}
+
+.brightfix-ui .brightfix-secret input {
+	flex: 1;
+	min-width: 0;
+}
+
+.brightfix-ui .brightfix-saved,
+.brightfix-ui .brightfix-unsaved {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	margin: 10px 0 0;
+	font-size: 13px;
+	font-weight: 550;
+}
+
+.brightfix-ui .brightfix-saved {
+	color: var(--success-ink);
+}
+
+.brightfix-ui .brightfix-unsaved {
+	color: var(--warn-ink);
+}
+
+.brightfix-ui .brightfix-custom-header {
+	width: 12em;
+	margin-left: 6px;
+}
+
+.brightfix-ui .brightfix-model-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+}
+
+.brightfix-ui .brightfix-model-row select {
+	min-width: 22em;
+	max-width: 100%;
+}
+
+.brightfix-ui .brightfix-model-custom {
+	margin-top: 8px;
+}
+
+.brightfix-ui .brightfix-err {
+	color: var(--danger) !important;
+}
+
+.brightfix-ui .brightfix-warn {
+	color: var(--warn-ink) !important;
+}
+
+/* Sticky save bar */
+.brightfix-ui .brightfix-savebar {
+	position: sticky;
+	bottom: 0;
+	z-index: 10;
+	display: flex;
+	justify-content: flex-end;
+	padding: 14px 24px;
+	border: 1px solid var(--border-color);
+	border-radius: var(--radius);
+	background: rgba(255, 255, 255, 0.92);
+	backdrop-filter: blur(6px);
+	box-shadow: 0 -4px 14px rgba(15, 23, 42, 0.06);
+}
+
+.brightfix-ui .brightfix-savebar p.submit {
+	margin: 0;
+	padding: 0;
+}
+
+.wp-core-ui .brightfix-ui .brightfix-savebar .button-primary,
+.wp-core-ui .brightfix-ui .brightfix-savebar input[type="submit"] {
+	min-height: 38px;
+	padding: 0 22px;
+	border-radius: var(--radius-sm);
+	background: var(--primary);
+	border: 1px solid var(--primary);
+	color: #ffffff;
+	font-weight: 600;
+	transition: background-color var(--ease), box-shadow var(--ease);
+}
+
+.wp-core-ui .brightfix-ui .brightfix-savebar input[type="submit"]:hover {
+	background: var(--primary-hover);
+}
+
+.wp-core-ui .brightfix-ui .brightfix-savebar input[type="submit"]:focus-visible {
+	box-shadow: var(--focus-ring);
+}
+
+/* Test connection card */
+.brightfix-ui .brightfix-test-card {
+	margin-top: 18px;
+}
+
+.brightfix-ui .brightfix-settings-form .brightfix-test-card {
+	margin-top: 0;
+}
+
+.brightfix-ui .brightfix-test-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+	padding-top: 10px;
+}
+
+.brightfix-ui .brightfix-test-result {
+	font-weight: 600;
+}
+
+.brightfix-ui .brightfix-test-result.ok {
+	color: var(--success-ink);
+}
+
+.brightfix-ui .brightfix-test-result.err {
+	color: var(--danger);
+}
+
+.brightfix-ui .brightfix-steps {
+	margin-top: 14px;
+	padding: 4px 16px;
+	border: 1px solid var(--border-color);
+	border-radius: var(--radius);
+	background: var(--bg-muted);
+}
+
+.brightfix-ui .brightfix-step {
+	padding: 9px 0;
+	border-bottom: 1px solid var(--border-color);
+	font-size: 13px;
+	line-height: 1.5;
+	word-break: break-word;
+}
+
+.brightfix-ui .brightfix-step:last-child {
+	border-bottom: 0;
+}
+
+.brightfix-ui .brightfix-step-icon {
+	display: inline-block;
+	width: 20px;
+	font-weight: 700;
+}
+
+.brightfix-ui .brightfix-step.ok .brightfix-step-icon {
+	color: var(--success);
+}
+
+.brightfix-ui .brightfix-step.warn .brightfix-step-icon {
+	color: var(--warn);
+}
+
+.brightfix-ui .brightfix-step.fail .brightfix-step-icon {
+	color: var(--danger);
+}
+
+.brightfix-ui .brightfix-step.run {
+	color: var(--text-muted);
+}
+
+.brightfix-ui .brightfix-step.run .brightfix-spin {
+	margin-right: 8px;
+}
+
+.brightfix-ui .brightfix-secs {
+	color: var(--text-muted);
+	font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------------------------- tabs */
+
+.brightfix-ui .brightfix-tabs {
+	display: inline-flex;
+	max-width: 100%;
+	overflow-x: auto;
+	gap: 4px;
+	margin: 0 0 18px;
+	padding: 4px;
+	border: 1px solid var(--border-color);
+	border-radius: var(--radius);
+	background: var(--bg-card);
+	box-shadow: var(--shadow);
+}
+
+.brightfix-ui .brightfix-tab {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 8px 16px;
+	border: 0;
+	border-radius: var(--radius-sm);
+	background: transparent;
+	color: var(--text-muted);
+	font-family: var(--font);
+	font-size: 14px;
+	font-weight: 600;
+	cursor: pointer;
+	transition: background-color var(--ease), color var(--ease);
+}
+
+.brightfix-ui .brightfix-tab:hover {
+	background: var(--bg-hover);
+	color: var(--text-main);
+}
+
+.brightfix-ui .brightfix-tab.active {
+	background: var(--primary-soft);
+	color: var(--primary-ink);
+}
+
+.brightfix-ui .brightfix-badge {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 20px;
+	height: 20px;
+	padding: 0 6px;
+	border-radius: var(--radius-pill);
+	background: var(--primary);
+	color: #ffffff;
+	font-size: 11px;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------- shared panels */
+
+.brightfix-ui .brightfix-panel {
+	margin-bottom: 16px;
+	padding: 20px 24px;
+	border: 1px solid var(--border-color);
+	border-radius: var(--radius);
+	background: var(--bg-card);
+	box-shadow: var(--shadow);
+}
+
+.brightfix-ui .brightfix-panel > .description:last-child {
+	margin-bottom: 0;
+}
+
+.brightfix-ui .brightfix-notice {
+	margin-bottom: 14px;
+	padding: 12px 16px;
+	border: 1px solid #fde68a;
+	border-left: 4px solid var(--warn);
+	border-radius: var(--radius-sm);
+	background: var(--warn-soft);
+	color: var(--warn-ink);
+}
+
+.brightfix-ui .brightfix-sec {
+	margin: 0 0 12px;
+	font-size: 16px;
+	font-weight: 650;
+}
+
+.brightfix-ui .brightfix-empty {
+	margin: 8px 0;
+	color: var(--text-muted);
+}
+
+.brightfix-ui .brightfix-group {
+	margin-bottom: 14px;
+	padding: 4px 24px;
+	border: 1px solid var(--border-color);
+	border-radius: var(--radius);
+	background: var(--bg-card);
+	box-shadow: var(--shadow);
+}
+
+.brightfix-ui .brightfix-group > summary {
+	padding: 14px 0;
+	color: var(--text-main);
+	font-weight: 650;
+	cursor: pointer;
+	list-style-position: inside;
+	transition: color var(--ease);
+}
+
+.brightfix-ui .brightfix-group > summary:hover {
+	color: var(--primary);
+}
+
+.brightfix-ui .brightfix-group[open] > summary {
+	border-bottom: 1px solid var(--border-color);
+	margin-bottom: 8px;
+}
+
+.brightfix-ui .brightfix-spin {
+	display: inline-block;
+	width: 14px;
+	height: 14px;
+	margin-right: 8px;
+	border: 2px solid var(--primary);
+	border-right-color: transparent;
+	border-radius: 50%;
+	vertical-align: -2px;
+	animation: brightfixspin 0.7s linear infinite;
+}
+
+@keyframes brightfixspin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+.brightfix-ui .brightfix-toast {
+	position: fixed;
+	right: 24px;
+	bottom: 24px;
+	z-index: 99999;
+	max-width: 420px;
+	padding: 12px 16px;
+	border-radius: var(--radius);
+	background: var(--text-main);
+	color: #ffffff;
+	font-size: 13px;
+	box-shadow: 0 10px 30px rgba(15, 23, 42, 0.25);
+}
+
+/* ------------------------------------------------------------------- chat */
+
+.brightfix-ui .brightfix-chat-wrap {
+	display: grid;
+	grid-template-columns: 250px minmax(0, 1fr);
+	gap: 16px;
+	align-items: start;
+}
+
+.brightfix-ui .brightfix-threads {
+	max-height: calc(100vh - 230px);
+	overflow-y: auto;
+	padding: 10px;
+	border: 1px solid var(--border-color);
+	border-radius: var(--radius);
+	background: var(--bg-card);
+	box-shadow: var(--shadow);
+}
+
+.brightfix-ui .brightfix-threads-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 4px 8px 10px;
+	margin-bottom: 6px;
+	border-bottom: 1px solid var(--border-color);
+	color: var(--text-main);
+	font-size: 13px;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+
+.brightfix-ui .brightfix-thread-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.brightfix-ui .brightfix-thread {
+	display: flex;
+	align-items: stretch;
+	margin: 2px 0;
+	border-radius: var(--radius-sm);
+	transition: background-color var(--ease);
+}
+
+.brightfix-ui .brightfix-thread:hover {
+	background: var(--bg-hover);
+}
+
+.brightfix-ui .brightfix-thread.active {
+	background: var(--primary-soft);
+	box-shadow: inset 3px 0 0 var(--primary);
+}
+
+.brightfix-ui .brightfix-thread-open {
+	flex: 1;
+	min-width: 0;
+	padding: 8px 10px;
+	border: 0;
+	border-radius: var(--radius-sm);
+	background: none;
+	color: var(--text-main);
+	font-family: var(--font);
+	text-align: left;
+	cursor: pointer;
+}
+
+.brightfix-ui .brightfix-thread-title {
+	display: block;
+	overflow: hidden;
+	font-size: 13px;
+	font-weight: 550;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.brightfix-ui .brightfix-thread-open small {
+	color: var(--text-muted);
+	font-size: 11px;
+}
+
+.brightfix-ui .brightfix-thread-del {
+	padding: 0 10px;
+	border: 0;
+	border-radius: var(--radius-sm);
+	background: none;
+	color: #94a3b8;
+	font-size: 18px;
+	cursor: pointer;
+	transition: color var(--ease), background-color var(--ease);
+}
+
+.brightfix-ui .brightfix-thread-del:hover,
+.brightfix-ui .brightfix-thread-del:focus-visible {
+	background: var(--danger-soft);
+	color: var(--danger);
+}
+
+.brightfix-ui .brightfix-thread-empty {
+	padding: 8px 10px;
+	color: var(--text-muted);
+	font-size: 13px;
+}
+
+.brightfix-ui .brightfix-threads-note {
+	margin: 10px 8px 4px;
+	color: var(--text-muted);
+	font-size: 11px;
+}
+
+.brightfix-ui .brightfix-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-bottom: 12px;
+}
+
+.brightfix-ui .brightfix-chip {
+	padding: 6px 14px;
+	border: 1px solid var(--border-color);
+	border-radius: var(--radius-pill);
+	background: var(--bg-card);
+	color: var(--text-body);
+	font-family: var(--font);
+	font-size: 13px;
+	font-weight: 550;
+	box-shadow: var(--shadow);
+	cursor: pointer;
+	transition: border-color var(--ease), color var(--ease), background-color var(--ease);
+}
+
+.brightfix-ui .brightfix-chip:hover {
+	border-color: var(--primary);
+	background: var(--primary-soft);
+	color: var(--primary-ink);
+}
+
+.brightfix-ui .brightfix-chip:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+.brightfix-ui .brightfix-chat {
+	display: flex;
+	flex-direction: column;
+	height: calc(100vh - 290px);
+	min-height: 460px;
+	border: 1px solid var(--border-color);
+	border-radius: var(--radius);
+	background: var(--bg-card);
+	box-shadow: var(--shadow);
+	overflow: hidden;
+}
+
+.brightfix-ui .brightfix-log {
+	flex: 1;
+	overflow-y: auto;
+	padding: 20px 24px;
+	background: var(--bg-card);
+}
+
+.brightfix-ui .brightfix-msg {
+	max-width: 86%;
+	margin: 0 0 16px;
+	color: var(--text-body);
+	font-size: 14px;
+	line-height: 1.6;
+}
+
+.brightfix-ui .brightfix-msg.user {
+	margin-left: auto;
+	padding: 10px 14px;
+	border-radius: 14px 14px 4px 14px;
+	background: var(--primary-soft);
+	color: var(--text-main);
+	white-space: pre-wrap;
+}
+
+.brightfix-ui .brightfix-msg.assistant {
+	padding: 0;
+}
+
+.brightfix-ui .brightfix-msg p {
+	margin: 0 0 0.6em;
+}
+
+.brightfix-ui .brightfix-msg ul {
+	margin: 0 0 0.6em 1.2em;
+	list-style: disc;
+}
+
+.brightfix-ui .brightfix-msg ol {
+	margin: 0 0 0.6em 1.4em;
+	list-style: decimal;
+}
+
+.brightfix-ui .brightfix-msg h3,
+.brightfix-ui .brightfix-msg h4 {
+	margin: 0.9em 0 0.3em;
+}
+
+.brightfix-ui .brightfix-msg code {
+	padding: 1px 5px;
+	border-radius: 4px;
+	background: var(--bg-hover);
+	color: var(--text-main);
+	font-size: 0.9em;
+}
+
+.brightfix-ui .brightfix-msg pre {
+	padding: 12px 14px;
+	overflow: auto;
+	border-radius: var(--radius-sm);
+	background: #0f172a;
+	color: #e2e8f0;
+	font-size: 12px;
+}
+
+.brightfix-ui .brightfix-msg pre code {
+	padding: 0;
+	background: none;
+	color: inherit;
+}
+
+.brightfix-ui .brightfix-tool {
+	margin: 0 0 8px;
+	color: var(--text-muted);
+	font-size: 12px;
+	font-style: italic;
+}
+
+.brightfix-ui .brightfix-tool.err {
+	color: var(--danger);
+	font-style: normal;
+}
+
+.brightfix-ui .brightfix-input {
+	display: flex;
+	gap: 10px;
+	padding: 12px;
+	border-top: 1px solid var(--border-color);
+	background: var(--bg-muted);
+}
+
+.brightfix-ui .brightfix-input textarea {
+	flex: 1;
+	height: 64px;
+	resize: none;
+}
+
+.brightfix-ui .brightfix-side {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.brightfix-ui .brightfix-btns {
+	display: flex;
+	gap: 8px;
+}
+
+.brightfix-ui .brightfix-effort-pick {
+	min-height: 34px;
+	font-size: 13px;
+}
+
+.brightfix-ui .brightfix-foot {
+	padding: 0 14px 10px;
+	background: var(--bg-muted);
+	color: var(--text-muted);
+	font-size: 11px;
+}
+
+/* Next-step buttons (do it now + ⏱ Later) */
+.brightfix-ui .brightfix-next {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin: 12px 0 4px;
+}
+
+.brightfix-ui .brightfix-next-label {
+	margin-right: 2px;
+	color: var(--text-muted);
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.brightfix-ui .brightfix-next-item {
+	display: inline-flex;
+	align-items: stretch;
+}
+
+.wp-core-ui .brightfix-ui .brightfix-next-btn {
+	border-color: #c7d2fe;
+	border-radius: var(--radius-pill) 0 0 var(--radius-pill);
+	background: var(--primary-soft);
+	color: var(--primary-ink);
+	box-shadow: none;
+}
+
+.wp-core-ui .brightfix-ui .brightfix-next-btn:hover {
+	border-color: var(--primary);
+	background: #e0e7ff;
+	color: var(--primary-ink);
+}
+
+.wp-core-ui .brightfix-ui .brightfix-next-btn.brightfix-picked {
+	border-color: var(--primary);
+	background: var(--primary);
+	color: #ffffff;
+	opacity: 1;
+}
+
+.wp-core-ui .brightfix-ui .brightfix-later-btn {
+	border-color: #c7d2fe;
+	border-left: 0;
+	border-radius: 0 var(--radius-pill) var(--radius-pill) 0;
+	color: var(--text-muted);
+	font-size: 12px;
+	box-shadow: none;
+}
+
+.wp-core-ui .brightfix-ui .brightfix-later-btn:disabled {
+	color: var(--success-ink);
+	opacity: 1;
+}
+
+.brightfix-ui .brightfix-sugg-line {
+	margin: 6px 0;
+	padding: 7px 12px;
+	border-left: 3px solid var(--violet);
+	border-radius: var(--radius-sm);
+	background: var(--violet-soft);
+	color: var(--text-main);
+	font-size: 12px;
+}
+
+/* "N changes waiting" bar */
+.brightfix-ui .brightfix-pending-bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+	margin: 12px 0 4px;
+	padding: 12px 14px;
+	border: 1px solid #fde68a;
+	border-left: 4px solid var(--warn);
+	border-radius: var(--radius-sm);
+	background: var(--warn-soft);
+}
+
+.brightfix-ui .brightfix-pending-text {
+	flex: 1 1 100%;
+	color: var(--warn-ink);
+	font-weight: 600;
+	font-size: 13px;
+}
+
+/* Busy model suggestion */
+.brightfix-ui .brightfix-suggest {
+	margin: 10px 0;
+	padding: 12px 14px;
+	border: 1px solid #c7d2fe;
+	border-left: 4px solid var(--primary);
+	border-radius: var(--radius-sm);
+	background: var(--primary-soft);
+	font-size: 13px;
+}
+
+.brightfix-ui .brightfix-suggest-t {
+	margin-bottom: 6px;
+	color: var(--text-main);
+	font-weight: 600;
+}
+
+.brightfix-ui .brightfix-suggest-pick {
+	max-width: 100%;
+}
+
+/* ------------------------------------------------- change cards (approvals) */
+
+.brightfix-ui .brightfix-card {
+	margin: 10px 0;
+	padding: 14px 16px;
+	border: 1px solid var(--border-color);
+	border-left: 4px solid var(--primary);
+	border-radius: var(--radius);
+	background: var(--bg-card);
+	box-shadow: var(--shadow);
+	font-size: 13px;
+	transition: box-shadow var(--ease), border-color var(--ease);
+}
+
+.brightfix-ui .brightfix-card:hover {
+	box-shadow: var(--shadow-md);
+}
+
+.brightfix-ui .brightfix-card.applied {
+	border-left-color: var(--success);
+}
+
+.brightfix-ui .brightfix-card.rejected,
+.brightfix-ui .brightfix-card.undone {
+	border-left-color: var(--border-strong);
+}
+
+.brightfix-ui .brightfix-card.failed {
+	border-left-color: var(--danger);
+}
+
+.brightfix-ui .brightfix-card.blocked {
+	border-left-color: var(--text-main);
+	background: var(--bg-muted);
+}
+
+.brightfix-ui .brightfix-card.snoozed {
+	padding: 9px 14px;
+	border-left-color: var(--text-muted);
+	color: var(--text-muted);
+	box-shadow: none;
+}
+
+.brightfix-ui .brightfix-card .t {
+	color: var(--text-main);
+	font-size: 14px;
+	font-weight: 650;
+}
+
+.brightfix-ui .brightfix-card .r {
+	margin: 3px 0 8px;
+	color: var(--text-muted);
+}
+
+.brightfix-ui .brightfix-card-head {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	cursor: pointer;
+}
+
+.brightfix-ui .brightfix-card-head .brightfix-pick {
+	margin-top: 2px;
+}
+
+.brightfix-ui .brightfix-meta {
+	margin: 2px 0 8px;
+	color: var(--text-muted);
+	font-size: 12px;
+}
+
+/* Before / After — styled as a clean two-column table */
+.brightfix-ui .brightfix-diff {
+	display: grid;
+	grid-template-columns: 70px minmax(0, 1fr);
+	margin: 10px 0;
+	border: 1px solid var(--border-color);
+	border-radius: var(--radius-sm);
+	overflow: hidden;
+	font-size: 12px;
+}
+
+.brightfix-ui .brightfix-diff .k {
+	padding: 8px 10px;
+	border-bottom: 1px solid var(--border-color);
+	background: var(--bg-muted);
+	color: var(--text-muted);
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	font-size: 11px;
+}
+
+.brightfix-ui .brightfix-diff .old,
+.brightfix-ui .brightfix-diff .new {
+	padding: 8px 12px;
+	border-bottom: 1px solid var(--border-color);
+	white-space: pre-wrap;
+	word-break: break-word;
+	color: var(--text-main);
+}
+
+.brightfix-ui .brightfix-diff .old {
+	background: #fff7f7;
+}
+
+.brightfix-ui .brightfix-diff .new {
+	background: #f6fef9;
+}
+
+.brightfix-ui .brightfix-diff > :nth-last-child(-n + 2) {
+	border-bottom: 0;
+}
+
+.brightfix-ui .brightfix-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin-top: 10px;
+}
+
+.brightfix-ui .brightfix-status {
+	padding: 2px 9px;
+	border-radius: var(--radius-pill);
+	background: var(--bg-hover);
+	color: var(--text-muted);
+	font-size: 11px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+
+.brightfix-ui .brightfix-card.applied .brightfix-status {
+	background: var(--success-soft);
+	color: var(--success-ink);
+}
+
+.brightfix-ui .brightfix-card.failed .brightfix-status {
+	background: var(--danger-soft);
+	color: var(--danger-ink);
+}
+
+.brightfix-ui .brightfix-msgtext {
+	color: var(--text-muted);
+}
+
+.brightfix-ui .brightfix-checks {
+	margin: 10px 0;
+	padding: 8px 12px;
+	border-radius: var(--radius-sm);
+	background: var(--bg-muted);
+	font-size: 12px;
+}
+
+.brightfix-ui .brightfix-check {
+	margin: 3px 0;
+}
+
+.brightfix-ui .brightfix-check.ok {
+	color: var(--success-ink);
+}
+
+.brightfix-ui .brightfix-check.warn {
+	color: var(--warn-ink);
+}
+
+.brightfix-ui .brightfix-check.bad {
+	color: var(--danger-ink);
+}
+
+/* Bulk toolbar */
+.brightfix-ui .brightfix-bulkbar {
+	position: sticky;
+	top: 32px;
+	z-index: 5;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin: 6px 0 10px;
+	padding: 10px 12px;
+	border: 1px solid var(--border-color);
+	border-radius: var(--radius);
+	background: rgba(248, 250, 252, 0.96);
+	backdrop-filter: blur(6px);
+}
+
+.brightfix-ui .brightfix-pick-all-l {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	margin-right: 4px;
+	color: var(--text-main);
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.brightfix-ui .brightfix-selcount {
+	min-width: 76px;
+	color: var(--text-muted);
+	font-size: 13px;
+	font-variant-numeric: tabular-nums;
+}
+
+.brightfix-ui .brightfix-bar-sep {
+	flex: 0 0 1px;
+	align-self: stretch;
+	margin: 0 4px;
+	background: var(--border-color);
+}
+
+.brightfix-ui .brightfix-bulkmsg {
+	flex-basis: 100%;
+	color: var(--text-muted);
+	font-size: 12px;
+}
+
+.brightfix-ui .brightfix-bulkmsg:empty {
+	display: none;
+}
+
+/* ------------------------------------------------------------- suggestions */
+
+.brightfix-ui .brightfix-card.sugg {
+	border-left-color: var(--violet);
+}
+
+.brightfix-ui .brightfix-card.sugg.prio-high {
+	border-left-color: var(--danger);
+}
+
+.brightfix-ui .brightfix-card.sugg.prio-low {
+	border-left-color: var(--border-strong);
+}
+
+.brightfix-ui .brightfix-card.sugg.done,
+.brightfix-ui .brightfix-card.sugg.dismissed {
+	opacity: 0.75;
+	box-shadow: none;
+}
+
+.brightfix-ui .brightfix-sugg-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 4px;
+}
+
+.brightfix-ui .brightfix-prio,
+.brightfix-ui .brightfix-kind {
+	padding: 2px 8px;
+	border-radius: var(--radius-pill);
+	font-size: 10px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+}
+
+.brightfix-ui .brightfix-prio.high {
+	background: var(--danger-soft);
+	color: var(--danger-ink);
+}
+
+.brightfix-ui .brightfix-prio.medium {
+	background: var(--warn-soft);
+	color: var(--warn-ink);
+}
+
+.brightfix-ui .brightfix-prio.low {
+	background: var(--bg-hover);
+	color: var(--text-muted);
+}
+
+.brightfix-ui .brightfix-kind {
+	background: var(--bg-hover);
+	color: var(--text-body);
+}
+
+.brightfix-ui .brightfix-kind.ai {
+	background: var(--violet-soft);
+	color: #5b21b6;
+}
+
+.brightfix-ui .brightfix-kind.manual {
+	background: #fff7ed;
+	color: #9a3412;
+}
+
+.brightfix-ui .brightfix-kind.step {
+	background: #eff6ff;
+	color: #1e40af;
+}
+
+.brightfix-ui .brightfix-sugg-detail {
+	margin: 6px 0;
+	color: var(--text-body);
+}
+
+.brightfix-ui .brightfix-sugg-detail p {
+	margin: 0 0 0.4em;
+}
+
+.brightfix-ui .brightfix-sugg-pages {
+	margin: 6px 0;
+	font-size: 12px;
+}
+
+.brightfix-ui .brightfix-sugg-pages .k {
+	color: var(--text-muted);
+}
+
+.brightfix-ui .brightfix-sugg-steps {
+	margin: 8px 0;
+	padding: 8px 12px;
+	border-radius: var(--radius-sm);
+	background: var(--bg-muted);
+	font-size: 13px;
+}
+
+.brightfix-ui .brightfix-sugg-steps summary {
+	color: var(--text-main);
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.brightfix-ui .brightfix-sugg-steps ol,
+.brightfix-ui .brightfix-sugg-steps ul {
+	margin: 8px 0 4px 1.4em;
+}
+
+/* ------------------------------------------------------------------ audit */
+
+.brightfix-ui .brightfix-facts {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+	gap: 10px;
+	font-size: 14px;
+}
+
+.brightfix-ui .brightfix-facts > div {
+	padding: 10px 12px;
+	border: 1px solid var(--border-color);
+	border-radius: var(--radius-sm);
+	background: var(--bg-muted);
+	color: var(--text-main);
+}
+
+.brightfix-ui .brightfix-facts b {
+	display: block;
+	margin-bottom: 2px;
+	color: var(--text-muted);
+	font-size: 11px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+
+.brightfix-ui .brightfix-find-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	margin: -20px -24px 0;
+	padding: 14px 24px;
+	border-bottom: 1px solid var(--border-color);
+	border-radius: var(--radius) var(--radius) 0 0;
+	background: var(--bg-muted);
+}
+
+.brightfix-ui .brightfix-find-head h2 {
+	margin: 0;
+	font-size: 15px;
+	font-weight: 650;
+}
+
+/* Findings as a clean table: subtle row borders, hover highlight */
+.brightfix-ui .brightfix-find {
+	display: grid;
+	grid-template-columns: 84px 100px minmax(0, 1fr) 104px 116px 196px;
+	gap: 12px;
+	align-items: center;
+	margin: 0 -24px;
+	padding: 12px 24px;
+	border-bottom: 1px solid var(--border-color);
+	font-size: 13px;
+	color: var(--text-main);
+	transition: background-color var(--ease);
+}
+
+.brightfix-ui .brightfix-find:last-child {
+	border-bottom: 0;
+	margin-bottom: -20px;
+	border-radius: 0 0 var(--radius) var(--radius);
+}
+
+.brightfix-ui .brightfix-find:hover {
+	background: var(--bg-hover);
+}
+
+.brightfix-ui .brightfix-find > span:nth-child(2) {
+	color: var(--text-muted);
+	font-size: 11px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+
+.brightfix-ui .brightfix-sev {
+	justify-self: start;
+	padding: 3px 9px;
+	border-radius: var(--radius-pill);
+	font-size: 11px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	text-align: center;
+}
+
+.brightfix-ui .brightfix-sev.high {
+	background: var(--danger-soft);
+	color: var(--danger-ink);
+}
+
+.brightfix-ui .brightfix-sev.medium {
+	background: var(--warn-soft);
+	color: var(--warn-ink);
+}
+
+.brightfix-ui .brightfix-sev.low {
+	background: #eff6ff;
+	color: #1e40af;
+}
+
+.brightfix-ui .brightfix-sev.info {
+	background: var(--bg-hover);
+	color: var(--text-muted);
+}
+
+.brightfix-ui .brightfix-find-act {
+	display: flex;
+	gap: 6px;
+	white-space: nowrap;
+}
+
+/* ------------------------------------------------- "?" quick-info hints */
+
+.brightfix-ui .brightfix-hint {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	vertical-align: middle;
+}
+
+.brightfix-ui .brightfix-hint-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 22px;
+	height: 22px;
+	padding: 0;
+	border: 1px solid var(--border-strong);
+	border-radius: 50%;
+	background: var(--bg-card);
+	color: var(--text-muted);
+	font-family: var(--font);
+	font-size: 12px;
+	font-weight: 700;
+	line-height: 1;
+	cursor: help;
+	transition: background-color var(--ease), color var(--ease), border-color var(--ease);
+}
+
+.brightfix-ui .brightfix-hint-btn:hover,
+.brightfix-ui .brightfix-hint.open .brightfix-hint-btn {
+	border-color: var(--primary);
+	background: var(--primary-soft);
+	color: var(--primary-ink);
+}
+
+.brightfix-ui .brightfix-hint-tip {
+	position: absolute;
+	right: -8px;
+	bottom: calc(100% + 8px);
+	z-index: 50;
+	width: max-content;
+	max-width: min(320px, 80vw);
+	padding: 10px 12px;
+	border-radius: var(--radius-sm);
+	background: var(--text-main);
+	color: #f8fafc;
+	font-size: 12px;
+	font-weight: 450;
+	line-height: 1.5;
+	text-align: left;
+	white-space: pre-line;
+	box-shadow: 0 10px 30px rgba(15, 23, 42, 0.25);
+	opacity: 0;
+	visibility: hidden;
+	transform: translateY(4px);
+	transition: opacity var(--ease), transform var(--ease), visibility var(--ease);
+	pointer-events: none;
+}
+
+.brightfix-ui .brightfix-hint-tip::after {
+	content: "";
+	position: absolute;
+	top: 100%;
+	right: 14px;
+	border: 6px solid transparent;
+	border-top-color: var(--text-main);
+}
+
+.brightfix-ui .brightfix-hint:hover .brightfix-hint-tip,
+.brightfix-ui .brightfix-hint:focus-within .brightfix-hint-tip,
+.brightfix-ui .brightfix-hint.open .brightfix-hint-tip {
+	opacity: 1;
+	visibility: visible;
+	transform: translateY(0);
+}
+
+/* --------------------------------------------- sorting (lists + audit) */
+
+.brightfix-ui .brightfix-listbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+}
+
+.brightfix-ui .brightfix-sortpick {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	color: var(--text-muted);
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.brightfix-ui .brightfix-sortpick select {
+	min-height: 34px;
+	font-size: 13px;
+}
+
+.brightfix-ui .brightfix-find-th {
+	padding-top: 9px;
+	padding-bottom: 9px;
+	background: var(--bg-muted);
+}
+
+.brightfix-ui .brightfix-find-th:hover {
+	background: var(--bg-muted);
+}
+
+.brightfix-ui .brightfix-sort {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 2px 0;
+	border: 0;
+	background: none;
+	color: var(--text-muted);
+	font-family: var(--font);
+	font-size: 11px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	cursor: pointer;
+	transition: color var(--ease);
+}
+
+.brightfix-ui .brightfix-sort::after {
+	content: "↕";
+	opacity: 0.45;
+	font-size: 11px;
+}
+
+.brightfix-ui .brightfix-sort:hover,
+.brightfix-ui .brightfix-sort.on {
+	color: var(--text-main);
+}
+
+.brightfix-ui .brightfix-sort.on[data-dir="asc"]::after {
+	content: "▲";
+	opacity: 1;
+	color: var(--primary);
+	font-size: 9px;
+}
+
+.brightfix-ui .brightfix-sort.on[data-dir="desc"]::after {
+	content: "▼";
+	opacity: 1;
+	color: var(--primary);
+	font-size: 9px;
+}
+
+.brightfix-ui .brightfix-find-rows .brightfix-find:last-child {
+	border-bottom: 0;
+	margin-bottom: -20px;
+	border-radius: 0 0 var(--radius) var(--radius);
+}
+
+.brightfix-ui .brightfix-find .brightfix-area {
+	color: var(--text-muted);
+	font-size: 11px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+
+.brightfix-ui .brightfix-by {
+	justify-self: start;
+	padding: 2px 8px;
+	border-radius: var(--radius-pill);
+	font-size: 11px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.brightfix-ui .brightfix-by.ai {
+	background: var(--violet-soft);
+	color: #5b21b6;
+}
+
+.brightfix-ui .brightfix-by.mixed {
+	background: var(--primary-soft);
+	color: var(--primary-ink);
+}
+
+.brightfix-ui .brightfix-by.manual {
+	background: #fff7ed;
+	color: #9a3412;
+}
+
+.brightfix-ui .brightfix-by.none {
+	color: var(--text-muted);
+}
+
+.brightfix-ui .brightfix-find-act {
+	justify-content: flex-end;
+	align-items: center;
+}
+
+.brightfix-ui .brightfix-find-allwrap {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.brightfix-ui .brightfix-sugg-open .brightfix-group > summary h2.brightfix-sec {
+	display: inline;
+	margin: 0;
+	font-size: 16px;
+}
+
+/* ----------------------------------------------------------------- search */
+
+.brightfix-ui .brightfix-search {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex: 1 1 240px;
+	max-width: 380px;
+}
+
+.brightfix-ui input[type="search"].brightfix-search-input {
+	width: 100%;
+	min-height: 36px;
+	padding-left: 34px;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: 11px center;
+	background-size: 16px 16px;
+	font-size: 13px;
+}
+
+.brightfix-ui .brightfix-search-count {
+	flex: 0 0 auto;
+	color: var(--text-muted);
+	font-size: 12px;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+.brightfix-ui .brightfix-search-count:empty {
+	display: none;
+}
+
+.brightfix-ui .brightfix-threads .brightfix-search {
+	max-width: none;
+	margin: 0 2px 8px;
+}
+
+.brightfix-ui .brightfix-thread-snip {
+	display: -webkit-box;
+	overflow: hidden;
+	margin-top: 2px;
+	color: var(--text-muted);
+	font-size: 11px;
+	line-height: 1.35;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+}
+
+.brightfix-ui .brightfix-find-head .brightfix-search {
+	margin-left: auto;
+}
+
+.brightfix-ui .brightfix-find-none {
+	padding: 16px 0;
+}
+
+/* -------------------------------------------- destructive (red) buttons */
+
+.wp-core-ui .brightfix-ui .button.brightfix-danger-solid {
+	border-color: var(--danger);
+	background: var(--danger);
+	color: #ffffff;
+}
+
+.wp-core-ui .brightfix-ui .button.brightfix-danger-solid:hover,
+.wp-core-ui .brightfix-ui .button.brightfix-danger-solid:focus {
+	border-color: #b91c1c;
+	background: #b91c1c;
+	color: #ffffff;
+}
+
+.wp-core-ui .brightfix-ui .button.brightfix-danger-solid:focus-visible {
+	box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.35);
+}
+
+.wp-core-ui .brightfix-ui .button.brightfix-danger-solid:disabled {
+	background: var(--danger) !important;
+	border-color: var(--danger) !important;
+	color: #ffffff !important;
+}
+
+.brightfix-ui .brightfix-danger-zone {
+	margin-top: 18px;
+	border-color: #fecaca;
+}
+
+.brightfix-ui .brightfix-danger-zone .brightfix-section-head h2 {
+	color: var(--danger-ink);
+}
+
+.brightfix-ui .brightfix-danger-zone .description {
+	margin-top: 10px;
+}
+
+.brightfix-ui .brightfix-custom-days {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin-left: 8px;
+}
+
+.brightfix-ui .brightfix-custom-days input[type="number"] {
+	width: 90px;
+}
+
+.brightfix-ui .brightfix-switch-state {
+	margin: -4px 0 14px 52px;
+	padding: 8px 12px;
+	border-left: 3px solid var(--border-strong);
+	border-radius: var(--radius-sm);
+	background: var(--bg-muted);
+	color: var(--text-body);
+	font-size: 12.5px;
+	line-height: 1.5;
+	transition: border-color var(--ease), background-color var(--ease);
+}
+
+.brightfix-ui .brightfix-switch-state.is-on {
+	border-left-color: var(--primary);
+	background: var(--primary-soft);
+}
+
+/* ------------------------------------------------ collapsible settings */
+
+.brightfix-ui .brightfix-sec-all {
+	display: flex;
+	justify-content: flex-end;
+	margin: -6px 2px 10px;
+	color: var(--text-muted);
+	font-size: 13px;
+}
+
+.brightfix-ui .brightfix-section-head h2 {
+	margin: 0;
+}
+
+.brightfix-ui .brightfix-sec-toggle {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	width: 100%;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+	transition: color var(--ease);
+}
+
+.brightfix-ui .brightfix-sec-toggle:hover {
+	color: var(--primary);
+}
+
+.brightfix-ui .brightfix-sec-chev {
+	flex: 0 0 18px;
+	width: 18px;
+	height: 18px;
+	border-radius: 50%;
+	background: var(--bg-hover);
+	position: relative;
+	transition: transform var(--ease), background-color var(--ease);
+}
+
+.brightfix-ui .brightfix-sec-chev::before {
+	content: "";
+	position: absolute;
+	top: 5px;
+	left: 6px;
+	width: 5px;
+	height: 5px;
+	border-right: 2px solid var(--text-muted);
+	border-bottom: 2px solid var(--text-muted);
+	transform: rotate(45deg);
+}
+
+.brightfix-ui .brightfix-section.is-collapsed .brightfix-sec-chev {
+	transform: rotate(-90deg);
+}
+
+.brightfix-ui .brightfix-section.is-collapsed .brightfix-section-body {
+	display: none;
+}
+
+.brightfix-ui .brightfix-section.is-collapsed .brightfix-section-head {
+	margin-bottom: 0;
+	padding-bottom: 0;
+	border-bottom: 0;
+}
+
+.brightfix-ui .brightfix-section.is-collapsed .brightfix-section-head > p {
+	margin-left: 28px;
+}
+
+/* -------------------------------------------- built-in dialogs (no libs) */
+
+.brightfix-ui.brightfix-modal-host {
+	position: fixed;
+	inset: 0;
+	z-index: 100100;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 16px;
+	max-width: none;
+	animation: brightfixfade 140ms ease;
+}
+
+.brightfix-ui.brightfix-modal-host.closing {
+	opacity: 0;
+	transition: opacity 120ms ease;
+}
+
+.brightfix-ui .brightfix-modal-backdrop {
+	position: absolute;
+	inset: 0;
+	background: rgba(15, 23, 42, 0.45);
+	backdrop-filter: blur(2px);
+}
+
+.brightfix-ui .brightfix-modal {
+	position: relative;
+	width: 100%;
+	max-width: 460px;
+	max-height: calc(100vh - 32px);
+	overflow-y: auto;
+	padding: 24px;
+	border: 1px solid var(--border-color);
+	border-radius: 14px;
+	background: var(--bg-card);
+	box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
+	animation: brightfixpop 160ms ease;
+}
+
+.brightfix-ui .brightfix-modal-head {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 10px;
+}
+
+.brightfix-ui .brightfix-modal-icon {
+	flex: 0 0 40px;
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: var(--primary-soft);
+	color: var(--primary);
+	font-size: 20px;
+	font-weight: 800;
+	font-family: var(--font);
+}
+
+.brightfix-ui .brightfix-modal-danger .brightfix-modal-icon {
+	background: var(--danger-soft);
+	color: var(--danger);
+}
+
+.brightfix-ui .brightfix-modal-warn .brightfix-modal-icon {
+	background: var(--warn-soft);
+	color: var(--warn);
+}
+
+.brightfix-ui .brightfix-modal-title {
+	margin: 0;
+	color: var(--text-main);
+	font-size: 17px;
+	font-weight: 650;
+	line-height: 1.3;
+}
+
+.brightfix-ui .brightfix-modal-body {
+	color: var(--text-body);
+	font-size: 14px;
+	line-height: 1.55;
+	white-space: pre-line;
+}
+
+.brightfix-ui .brightfix-modal-body p {
+	margin: 0 0 10px;
+}
+
+.brightfix-ui .brightfix-modal-body ul {
+	margin: 0 0 10px 1.2em;
+	list-style: disc;
+}
+
+.brightfix-ui .brightfix-modal-body li {
+	margin: 2px 0;
+}
+
+.brightfix-ui .brightfix-modal-type {
+	display: grid;
+	gap: 6px;
+	margin-top: 6px;
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--text-main);
+}
+
+.brightfix-ui .brightfix-modal-type input {
+	font-family: var(--mono);
+	letter-spacing: 0.08em;
+}
+
+.brightfix-ui .brightfix-modal-actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 10px;
+	margin-top: 18px;
+}
+
+@keyframes brightfixfade {
+	from {
+		opacity: 0;
+	}
+}
+
+@keyframes brightfixpop {
+	from {
+		opacity: 0;
+		transform: translateY(8px) scale(0.98);
+	}
+}
+
+.brightfix-ui .brightfix-audit-when {
+	margin: 0 0 12px;
+	padding: 8px 12px;
+	border-radius: var(--radius-sm);
+	background: var(--bg-card);
+	border: 1px solid var(--border-color);
+	color: var(--text-muted);
+	font-size: 13px;
+}
+
+.brightfix-ui .brightfix-audit-when.stale {
+	border-color: #fde68a;
+	background: var(--warn-soft);
+	color: var(--warn-ink);
+}
+
+.brightfix-ui .brightfix-find-sent {
+	display: block;
+	margin-top: 3px;
+	color: var(--text-muted);
+	font-size: 11px;
+}
+
+.brightfix-ui .brightfix-find.was-sent .brightfix-find-msg {
+	color: var(--text-body);
+}
+
+.brightfix-ui .brightfix-date {
+	color: inherit;
+	white-space: nowrap;
+}
+
+.brightfix-ui .brightfix-seen {
+	color: var(--text-muted);
+	font-size: 12px;
+	font-variant-numeric: tabular-nums;
+}
+
+.brightfix-ui .brightfix-modal-checks {
+	display: grid;
+	gap: 8px;
+	margin: 4px 0 6px;
+}
+
+.brightfix-ui .brightfix-modal-check {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	padding: 10px 12px;
+	border: 1px solid var(--border-color);
+	border-radius: var(--radius-sm);
+	cursor: pointer;
+	transition: border-color var(--ease), background-color var(--ease);
+	white-space: normal;
+}
+
+.brightfix-ui .brightfix-modal-check:hover {
+	background: var(--bg-muted);
+}
+
+.brightfix-ui .brightfix-modal-check:has(input:checked) {
+	border-color: #fca5a5;
+	background: var(--danger-soft);
+}
+
+.brightfix-ui .brightfix-modal-check input {
+	margin-top: 3px;
+	accent-color: var(--danger);
+}
+
+.brightfix-ui .brightfix-modal-check span {
+	color: var(--text-main);
+	font-weight: 600;
+}
+
+.brightfix-ui .brightfix-modal-check small {
+	display: block;
+	color: var(--text-muted);
+	font-weight: 400;
+	font-size: 12px;
+	line-height: 1.4;
+}
+
+.brightfix-ui .brightfix-sec-fixed .brightfix-section-head h2 {
+	padding-left: 0;
+}
+
+/* ------------------------------------------------------ suggested prompts */
+
+.brightfix-ui .brightfix-prompts {
+	margin-bottom: 12px;
+	padding: 12px 14px;
+	border: 1px dashed var(--border-strong);
+	border-radius: var(--radius);
+	background: rgba(255, 255, 255, 0.6);
+}
+
+.brightfix-ui .brightfix-prompts-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 4px 10px;
+	margin-bottom: 10px;
+}
+
+.brightfix-ui .brightfix-prompts-title {
+	color: var(--text-main);
+	font-size: 12px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+}
+
+.brightfix-ui .brightfix-prompts-note {
+	color: var(--text-muted);
+	font-size: 12px;
+}
+
+.brightfix-ui .brightfix-prompts-toggle {
+	margin-left: auto;
+	font-size: 12px;
+}
+
+.brightfix-ui .brightfix-prompts .brightfix-chips {
+	margin-bottom: 0;
+}
+
+.brightfix-ui .brightfix-prompts .brightfix-chips-more {
+	margin-top: 8px;
+}
+
+.brightfix-ui .brightfix-prompts.is-hidden {
+	padding-top: 8px;
+	padding-bottom: 8px;
+}
+
+.brightfix-ui .brightfix-prompts.is-hidden .brightfix-prompts-head {
+	margin-bottom: 0;
+}
+
+.brightfix-ui .brightfix-prompts.is-hidden .brightfix-chips,
+.brightfix-ui .brightfix-prompts.is-hidden .brightfix-prompts-note {
+	display: none;
+}
+
+.brightfix-ui .brightfix-chip-more {
+	border-style: dashed;
+	color: var(--primary-ink);
+	background: var(--primary-soft);
+}
+
+/* --------------------------------------------------- refresh / re-check */
+
+.brightfix-ui .brightfix-icon-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	padding: 0;
+	border: 1px solid var(--border-color);
+	border-radius: var(--radius-sm);
+	background: var(--bg-card);
+	color: var(--text-muted);
+	font-size: 15px;
+	cursor: pointer;
+	transition: color var(--ease), border-color var(--ease), background-color var(--ease);
+}
+
+.brightfix-ui .brightfix-icon-btn:hover {
+	border-color: var(--primary);
+	color: var(--primary);
+	background: var(--primary-soft);
+}
+
+.brightfix-ui .brightfix-icon-btn:disabled {
+	opacity: 0.5;
+}
+
+.brightfix-ui .brightfix-recheck-msg {
+	margin: 10px 0 0;
+	padding: 8px 12px;
+	border-radius: var(--radius-sm);
+	background: var(--bg-muted);
+	color: var(--text-body);
+	font-size: 13px;
+}
+
+.brightfix-ui .brightfix-ck {
+	margin-left: 8px;
+	padding: 1px 8px;
+	border-radius: var(--radius-pill);
+	font-size: 11px;
+	font-weight: 600;
+}
+
+.brightfix-ui .brightfix-ck.ok {
+	background: var(--success-soft);
+	color: var(--success-ink);
+}
+
+.brightfix-ui .brightfix-ck.bad {
+	background: var(--warn-soft);
+	color: var(--warn-ink);
+}
+
+.brightfix-ui .brightfix-audit-when {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 8px;
+}
+
+.brightfix-ui .brightfix-audit-diff {
+	color: var(--success-ink);
+	font-weight: 600;
+}
+
+.brightfix-ui .brightfix-audit-refresh {
+	margin-left: auto;
+}
+
+/* -------------------------------------------------------------- responsive */
+
+@media (max-width: 960px) {
+	.brightfix-ui .brightfix-chat-wrap {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.brightfix-ui .brightfix-threads {
+		max-height: 200px;
+	}
+}
+
+@media (max-width: 782px) {
+	.brightfix-ui .brightfix-field {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 6px;
+	}
+
+	.brightfix-ui .brightfix-field-label {
+		padding-top: 0;
+	}
+
+	.brightfix-ui .brightfix-section,
+	.brightfix-ui .brightfix-panel {
+		padding: 18px 16px;
+	}
+
+	.brightfix-ui .brightfix-find {
+		grid-template-columns: 76px minmax(0, 1fr);
+		margin: 0 -16px;
+		padding: 12px 16px;
+	}
+
+	.brightfix-ui .brightfix-find .brightfix-by,
+	.brightfix-ui .brightfix-find .brightfix-seen {
+		grid-column: 2;
+	}
+
+	.brightfix-ui .brightfix-find-th .brightfix-th:nth-child(n + 2) {
+		display: none;
+	}
+
+	.brightfix-ui .brightfix-find-th .brightfix-th:nth-child(3) {
+		display: block;
+	}
+
+	.brightfix-ui .brightfix-find-act {
+		justify-content: flex-start;
+	}
+
+	.brightfix-ui .brightfix-find > .brightfix-area {
+		display: none;
+	}
+
+	.brightfix-ui .brightfix-find-act {
+		grid-column: 1 / -1;
+	}
+
+	.brightfix-ui .brightfix-find-head {
+		margin: -18px -16px 0;
+		padding: 12px 16px;
+	}
+
+	.brightfix-ui .brightfix-msg {
+		max-width: 100%;
+	}
+
+	.brightfix-ui .brightfix-input {
+		flex-direction: column;
+	}
+
+	.brightfix-ui .brightfix-choice {
+		width: 100%;
+		margin-right: 0;
+	}
+
+	.brightfix-ui .brightfix-model-row select {
+		min-width: 0;
+		width: 100%;
+	}
+
+	.brightfix-ui .brightfix-tabs {
+		display: flex;
+		overflow-x: auto;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.brightfix-ui *,
+	.brightfix-ui *::before,
+	.brightfix-ui *::after {
+		transition-duration: 0ms !important;
+		animation: none !important;
+	}
+}
+
+/* Collapsible "Waiting for approval" section (same as the other groups) */
+.brightfix-ui .brightfix-group > summary h2.brightfix-sec {
+	display: inline;
+	margin: 0;
+	font-size: 16px;
+	font-weight: 650;
+}
+
+.brightfix-ui .brightfix-sec-pending {
+	border-color: #c7d2fe;
+}
+
+/* ------------------------------------------------- agreement & disclosures */
+
+.brightfix-ui .brightfix-consent {
+	margin: 0 0 12px;
+	padding: 16px;
+	border: 1px solid var(--border-color);
+	border-left: 4px solid var(--warn);
+	border-radius: var(--radius);
+	background: var(--bg-muted);
+	transition: border-color var(--ease);
+}
+
+.brightfix-ui .brightfix-consent.is-complete {
+	border-left-color: var(--success);
+}
+
+.brightfix-ui .brightfix-consent-intro {
+	margin: 0 0 6px;
+	color: var(--text-main);
+	font-weight: 600;
+}
+
+.brightfix-ui .brightfix-consent-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 16px;
+	margin: 0 0 12px;
+	padding: 0;
+	list-style: none;
+}
+
+.brightfix-ui .brightfix-consent-links li {
+	margin: 0;
+}
+
+.brightfix-ui .brightfix-consent-links a::after {
+	content: " ↗";
+}
+
+.brightfix-ui .brightfix-check {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	margin: 0 0 8px;
+	padding: 10px 12px;
+	border: 1px solid var(--border-color);
+	border-radius: var(--radius-sm);
+	background: var(--bg-card);
+	cursor: pointer;
+	transition: border-color var(--ease), background-color var(--ease);
+}
+
+.brightfix-ui .brightfix-check:hover {
+	border-color: var(--border-strong);
+}
+
+.brightfix-ui .brightfix-check:has(input:checked) {
+	border-color: var(--success);
+	background: var(--success-soft);
+}
+
+.brightfix-ui .brightfix-check input[type="checkbox"] {
+	flex: none;
+	margin: 2px 0 0;
+}
+
+.brightfix-ui .brightfix-check:has(input:focus-visible) {
+	box-shadow: var(--focus-ring);
+}
+
+.brightfix-ui .brightfix-consent-ok {
+	margin: 0 0 10px;
+	color: var(--success-ink);
+	font-weight: 600;
+}
+
+.brightfix-ui .brightfix-consent-warn {
+	margin: 0 0 10px;
+	color: var(--warn-ink);
+	font-weight: 600;
+}
+
+.brightfix-ui .brightfix-callout {
+	margin: 12px 0 8px;
+	padding: 12px 14px;
+	border: 1px solid var(--border-color);
+	border-left-width: 4px;
+	border-radius: var(--radius-sm);
+}
+
+.brightfix-ui .brightfix-callout p {
+	margin: 4px 0 0;
+}
+
+.brightfix-ui .brightfix-callout-warn {
+	border-color: #fde68a;
+	border-left-color: var(--warn);
+	background: var(--warn-soft);
+	color: var(--warn-ink);
+}
+
+.brightfix-ui .brightfix-callout-danger {
+	border-color: #fecaca;
+	border-left-color: var(--danger);
+	background: var(--danger-soft);
+	color: var(--danger-ink);
+}
+
+.brightfix-ui .brightfix-callout a {
+	color: inherit;
+	font-weight: 600;
+}
+
+.brightfix-ui .brightfix-savebar {
+	align-items: center;
+	gap: 16px;
+}
+
+/* The hint sits on the left; the Save button keeps its place on the right. */
+.brightfix-ui .brightfix-save-hint {
+	margin-right: auto;
+	color: var(--warn-ink);
+	font-weight: 600;
+}
+
+.brightfix-ui .brightfix-save-hint a {
+	color: inherit;
+}
+
+.brightfix-ui .brightfix-consent-note {
+	margin: 8px 0 0;
+	padding: 8px 12px;
+	border-left: 3px solid var(--primary);
+	border-radius: var(--radius-sm);
+	background: var(--primary-soft);
+	color: var(--primary-ink);
+}
+
+.brightfix-ui .brightfix-consent-note a {
+	color: inherit;
+	font-weight: 600;
+}
+
+.brightfix-ui .brightfix-agree-badge {
+	display: inline-block;
+	margin-left: 6px;
+	padding: 1px 10px;
+	border-radius: var(--radius-pill);
+	font-size: 12px;
+	font-weight: 600;
+	vertical-align: middle;
+}
+
+.brightfix-ui .brightfix-agree-badge.is-ok {
+	background: var(--success-soft);
+	color: var(--success-ink);
+}
+
+.brightfix-ui .brightfix-agree-badge.is-needed {
+	background: var(--warn-soft);
+	color: var(--warn-ink);
+}
+
+.brightfix-ui .brightfix-check.brightfix-accept-all {
+	margin-top: 4px;
+	border-style: dashed;
+	border-color: var(--primary);
+	background: var(--primary-soft);
+}
+
+.wp-core-ui .brightfix-ui .brightfix-savebar .button-primary:disabled,
+.wp-core-ui .brightfix-ui .brightfix-savebar .button-primary[disabled] {
+	cursor: not-allowed;
+	opacity: 0.55;
+}
+
+.brightfix-ui .brightfix-disclaimer {
+	margin: 6px 2px 0;
+	color: var(--text-muted);
+	font-size: 12px;
+}
+
+.brightfix-ui .brightfix-notice-consent {
+	border-color: #c7d2fe;
+	border-left-color: var(--primary);
+	background: var(--primary-soft);
+	color: var(--primary-ink);
+}
+
+.brightfix-ui .brightfix-legal {
+	margin: 28px 0 8px;
+	padding-top: 14px;
+	border-top: 1px solid var(--border-color);
+	color: var(--text-muted);
+	font-size: 12px;
+	line-height: 1.6;
+}
+
+.brightfix-ui .brightfix-consent-fp {
+	margin: 0 0 10px;
+	color: var(--text-muted);
+	font-family: var(--mono);
+	font-size: 11px;
+	word-break: break-all;
+}
+
+.brightfix-ui .brightfix-consent-email-result {
+	margin-left: 8px;
+	color: var(--text-muted);
+}
+
+.brightfix-ui .brightfix-terms {
+	max-width: 860px;
+	line-height: 1.65;
+}
+
+.brightfix-ui .brightfix-terms h1 {
+	margin: 0 0 4px;
+	font-size: 22px;
+}
+
+.brightfix-ui .brightfix-terms h2 {
+	margin: 22px 0 6px;
+	color: var(--text-main);
+	font-size: 15px;
+}
+
+.brightfix-ui .brightfix-terms .brightfix-terms-meta {
+	color: var(--warn-ink);
+	font-weight: 600;
+}
+
+.brightfix-ui .brightfix-terms ul {
+	margin: 6px 0 6px 20px;
+	list-style: disc;
+}
+
+/* The Terms of Use open in the same tab (no "external" arrow). */
+.brightfix-ui .brightfix-consent-terms .brightfix-consent-links a::after {
+	content: none;
+}
+
+/* One-time highlight for a field reached from a link (e.g. "Gemini tier settings"). */
+@keyframes brightfixflash {
+	0% {
+		background-color: transparent;
+		box-shadow: 0 0 0 0 rgba(79, 70, 229, 0);
+	}
+	25% {
+		background-color: var(--primary-soft);
+		box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.45);
+	}
+	100% {
+		background-color: transparent;
+		box-shadow: 0 0 0 0 rgba(79, 70, 229, 0);
+	}
+}
+
+.brightfix-ui .brightfix-flash {
+	border-radius: var(--radius-sm);
+	animation: brightfixflash 1.8s ease-out 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.brightfix-ui .brightfix-flash {
+		animation: none;
+		box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.45);
+	}
+}
+
+/* ------------------------------------------- "Approve all" progress & results */
+
+.brightfix-ui .brightfix-pending-bar.is-busy {
+	border-color: #c7d2fe;
+	border-left-color: var(--primary);
+	background: var(--primary-soft);
+}
+
+.brightfix-ui .brightfix-pending-bar.is-done {
+	border-color: #bbf7d0;
+	border-left-color: var(--success);
+	background: var(--success-soft);
+}
+
+.brightfix-ui .brightfix-pending-bar.is-done .brightfix-pending-text {
+	color: var(--success-ink);
+}
+
+.brightfix-ui .brightfix-pending-bar.is-info {
+	border-color: var(--border-color);
+	border-left-color: var(--text-muted);
+	background: var(--bg-muted);
+}
+
+.brightfix-ui .brightfix-pending-bar.is-info .brightfix-pending-text {
+	color: var(--text-body);
+}
+
+.brightfix-ui .brightfix-progress-box {
+	flex: 1 1 100%;
+}
+
+.brightfix-ui .brightfix-progress-head {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 8px;
+	color: var(--primary-ink);
+}
+
+.brightfix-ui .brightfix-progress-count {
+	margin-left: auto;
+	color: var(--text-muted);
+	font-size: 12px;
+	font-variant-numeric: tabular-nums;
+}
+
+.brightfix-ui .brightfix-progress {
+	overflow: hidden;
+	height: 10px;
+	border-radius: var(--radius-pill);
+	background: #e0e7ff;
+}
+
+.brightfix-ui .brightfix-progress-fill {
+	width: 4%;
+	height: 100%;
+	border-radius: var(--radius-pill);
+	background-color: var(--primary);
+	background-image: linear-gradient(45deg, rgba(255, 255, 255, 0.25) 25%, transparent 25%, transparent 50%, rgba(255, 255, 255, 0.25) 50%, rgba(255, 255, 255, 0.25) 75%, transparent 75%, transparent);
+	background-size: 20px 20px;
+	transition: width 400ms ease;
+	animation: brightfixstripes 900ms linear infinite;
+}
+
+@keyframes brightfixstripes {
+	from { background-position: 0 0; }
+	to { background-position: 20px 0; }
+}
+
+.brightfix-ui .brightfix-progress-now {
+	overflow: hidden;
+	margin-top: 8px;
+	color: var(--text-body);
+	font-size: 13px;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.brightfix-ui .brightfix-progress-keep {
+	margin-top: 4px;
+	color: var(--warn-ink);
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.brightfix-ui .brightfix-card.is-working {
+	border-color: var(--primary);
+	box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.25);
+	animation: brightfixpulse 1.2s ease-in-out infinite;
+}
+
+@keyframes brightfixpulse {
+	0%, 100% { box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15); }
+	50% { box-shadow: 0 0 0 5px rgba(79, 70, 229, 0.35); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.brightfix-ui .brightfix-progress-fill,
+	.brightfix-ui .brightfix-card.is-working {
+		animation: none;
+	}
+}
+
+.brightfix-ui .brightfix-trash-link {
+	font-weight: 600;
+	text-decoration: underline;
+}
+
+/* ---------------------------------------------- Refresh buttons: busy + result */
+
+.wp-core-ui .brightfix-ui .button.is-loading {
+	opacity: 0.75;
+	cursor: progress;
+}
+
+.wp-core-ui .brightfix-ui .button.is-loading::before {
+	content: "";
+	display: inline-block;
+	width: 12px;
+	height: 12px;
+	border: 2px solid currentColor;
+	border-right-color: transparent;
+	border-radius: 50%;
+	animation: brightfixspin 0.7s linear infinite;
+}
+
+.brightfix-ui .brightfix-icon-btn.is-loading {
+	opacity: 0.6;
+	cursor: progress;
+	animation: brightfixspin 0.8s linear infinite;
+}
+
+.brightfix-ui .brightfix-refresh-note {
+	align-self: center;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.brightfix-ui .brightfix-refresh-note.is-ok {
+	color: var(--success-ink);
+}
+
+.brightfix-ui .brightfix-refresh-note.is-err,
+.brightfix-ui .brightfix-recheck-msg.is-err {
+	color: var(--danger-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.wp-core-ui .brightfix-ui .button.is-loading::before,
+	.brightfix-ui .brightfix-icon-btn.is-loading {
+		animation: none;
+	}
+}
+
+/* ----------------------------------------- Changes that can't be undone */
+
+.brightfix-ui .brightfix-card.is-irreversible {
+	border-left: 4px solid var(--warn);
+}
+
+.brightfix-ui .brightfix-irrev {
+	display: inline-block;
+	margin: 6px 0 2px;
+	padding: 2px 10px;
+	border-radius: var(--radius-pill);
+	font-size: 12px;
+	font-weight: 700;
+}
+
+.brightfix-ui .brightfix-irrev.is-low {
+	background: var(--warn-soft);
+	color: var(--warn-ink);
+}
+
+.brightfix-ui .brightfix-irrev.is-check {
+	background: var(--danger-soft);
+	color: var(--danger-ink);
+}
+
+.brightfix-ui .brightfix-card.is-irreversible:has(.brightfix-irrev.is-check) {
+	border-left-color: var(--danger);
+}
+
+.brightfix-ui .brightfix-explain {
+	margin: 8px 0;
+	padding: 8px 12px;
+	border-radius: var(--radius-sm);
+	background: var(--bg-muted);
+	color: var(--text-body);
+	font-size: 13px;
+	line-height: 1.55;
+}
+
+/* Cards named in the "can't be undone" dialog stay highlighted while it is open. */
+.brightfix-ui .brightfix-card.is-flagged {
+	box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.55);
+}
+
+/* "?" tips open where there is room (set by JS), and the bar's "?" always sits on the right. */
+.brightfix-ui .brightfix-hint.flip-x .brightfix-hint-tip {
+	right: auto;
+	left: -8px;
+}
+
+.brightfix-ui .brightfix-hint.flip-x .brightfix-hint-tip::after {
+	right: auto;
+	left: 14px;
+}
+
+.brightfix-ui .brightfix-hint.flip-y .brightfix-hint-tip {
+	top: calc(100% + 8px);
+	bottom: auto;
+}
+
+.brightfix-ui .brightfix-hint.flip-y .brightfix-hint-tip::after {
+	top: auto;
+	bottom: 100%;
+	border-top-color: transparent;
+	border-bottom-color: var(--text-main);
+}
+
+.brightfix-ui .brightfix-pending-actions {
+	display: flex;
+	flex: 1 1 100%;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 10px;
+}
+
+.brightfix-ui .brightfix-pending-actions > .brightfix-hint {
+	margin-left: auto;
+}
+
+.wp-core-ui .brightfix-ui .button-link.brightfix-pending-review,
+.brightfix-ui .button-link.brightfix-pending-review {
+	margin: 0 4px;
+	color: var(--primary);
+	text-decoration: underline;
+}
+
+.brightfix-ui .brightfix-pending-bar.is-busy .brightfix-progress-box {
+	flex: 1 1 100%;
+	min-width: 0;
+}
+
+.brightfix-ui .brightfix-pending-actions[hidden] {
+	display: none;
+}
+
+/* "What next?" — the reply's next steps repeated under the "All done!" result. */
+.brightfix-ui .brightfix-next.brightfix-next-again {
+	margin-top: 10px;
+}
+
+/* Donate line in the footer: quiet, one line, no banner. */
+.brightfix-ui .brightfix-legal .brightfix-donate {
+	margin: 0 0 6px;
+}
+
+/* -------------------------------------------------------------- donations (A header button, B card, C thank-you line) */
+.brightfix-ui .brightfix-head-actions {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+
+.wp-core-ui .brightfix-ui .button.brightfix-donate-btn,
+.brightfix-ui .button.brightfix-donate-btn {
+	border-color: #d4537e;
+	background: #fbeaf0;
+	color: #993556;
+	font-weight: 600;
+}
+
+.wp-core-ui .brightfix-ui .button.brightfix-donate-btn:hover,
+.brightfix-ui .button.brightfix-donate-btn:hover {
+	background: #f4c0d1;
+	border-color: #993556;
+	color: #72243e;
+}
+
+.brightfix-ui .brightfix-donate-thanks {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex-wrap: wrap;
+	width: 100%;
+	margin-top: 10px;
+	padding-top: 10px;
+	border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.brightfix-ui .brightfix-donate-thanks-text {
+	flex: 1 1 auto;
+}
+
+/* -------------------------------------------------------------- agreement: "Accept all" on top, single statements folded below */
+.brightfix-ui .brightfix-accept-all-box {
+	margin: 0 0 12px;
+	padding: 14px 16px;
+	border: 1px solid #c7d2fe;
+	border-radius: 10px;
+	background: #eef2ff;
+}
+
+.brightfix-ui .brightfix-accept-all-box .brightfix-check.brightfix-accept-all {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	font-size: 15px;
+}
+
+.brightfix-ui .brightfix-accept-all-lead {
+	margin: 8px 0 4px 28px;
+	color: var(--text-muted);
+}
+
+.brightfix-ui .brightfix-accept-all-list {
+	margin: 0 0 0 46px;
+	padding: 0;
+	list-style: disc;
+}
+
+.brightfix-ui .brightfix-accept-all-list li {
+	margin: 2px 0;
+}
+
+.brightfix-ui .brightfix-inline-links {
+	display: inline;
+	margin: 0;
+	padding: 0;
+}
+
+.brightfix-ui .brightfix-inline-links a {
+	display: inline-block;
+	margin: 2px 12px 0 0;
+}
+
+.brightfix-ui .brightfix-consent-details {
+	margin: 0 0 12px;
+}
+
+.brightfix-ui .brightfix-consent-details > summary {
+	cursor: pointer;
+	padding: 6px 0;
+	color: var(--primary, #4f46e5);
+	font-weight: 600;
+}
+
+.brightfix-ui .brightfix-consent-details-extra {
+	color: var(--text-muted);
+	font-weight: 400;
+}
+
+.brightfix-ui .brightfix-consent-details[open] > summary {
+	margin-bottom: 10px;
+}
+
+.brightfix-ui .brightfix-consent-warn-top {
+	margin: 0 0 10px;
+}
+
+/* -------------------------------------------------------------- "Action needed" banner (agreement / Terms not accepted) */
+.brightfix-ui .brightfix-consent-banner {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px 16px;
+	flex-wrap: wrap;
+	margin: 0 0 16px;
+	padding: 14px 18px;
+	background: #fffbeb;
+	border: 1px solid #fcd34d;
+	border-left: 4px solid #d97706;
+	border-radius: 0;
+}
+
+.brightfix-ui .brightfix-consent-banner p {
+	margin: 0;
+	flex: 1 1 320px;
+}
+
+/* Withdraw: a quiet link, not a red button. */
+.brightfix-ui .brightfix-consent-withdraw-row {
+	margin: 4px 0 10px;
+}
+
+.wp-core-ui .brightfix-ui .button-link.brightfix-consent-withdraw,
+.brightfix-ui .button-link.brightfix-consent-withdraw {
+	color: var(--text-muted);
+	font-size: 12px;
+	text-decoration: underline;
+}
+
+/* Chats panel: "+ New chat" next to refresh. */
+.brightfix-ui .brightfix-threads-head-btns {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+
+/* Language of a proposed text, and what it means for the admin (2.6.13). */
+.brightfix-ui .brightfix-lang-tag {
+	display: inline-block;
+	margin-left: 8px;
+	padding: 1px 8px;
+	border-radius: var(--radius-pill);
+	background: var(--primary-soft);
+	color: var(--primary-ink);
+	font-size: 11px;
+	font-weight: 600;
+	vertical-align: 1px;
+	white-space: nowrap;
+}
+
+.brightfix-ui .brightfix-meaning {
+	margin-top: 6px;
+	color: var(--text-body);
+	font-size: 13px;
+}
+
+.brightfix-ui .brightfix-meaning strong {
+	color: var(--text-muted);
+	font-weight: 600;
+}
+
+/* A proposal that no longer exists (replaced by a newer version, or deleted). */
+.brightfix-ui .brightfix-card.brightfix-card-gone {
+	padding: 8px 12px;
+	border-style: dashed;
+	background: transparent;
+	color: var(--text-muted);
+	font-size: 13px;
+}
+
+/* Comment proposals: one row per comment, with links to read it (2.6.16). */
+.brightfix-ui .brightfix-citem {
+	padding: 6px 0;
+	border-bottom: 1px dashed var(--border-color);
+}
+
+.brightfix-ui .brightfix-citem:last-child {
+	border-bottom: 0;
+}
+
+.brightfix-ui .brightfix-citem-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 14px;
+	margin-top: 2px;
+	font-size: 12px;
+}
+
+.brightfix-ui .brightfix-citems-more summary {
+	cursor: pointer;
+	padding: 6px 0 2px;
+	color: var(--primary);
+	font-size: 12px;
+	font-weight: 600;
+}
+
+/* ------------------------------------------- Comment clean-ups and rules (2.7.0) */
+.brightfix-ui .brightfix-cleanup {
+	display: grid;
+	gap: 10px;
+	margin-top: 8px;
+}
+
+.brightfix-ui .brightfix-cleanup-rule {
+	padding: 10px 12px;
+	border: 1px solid var(--border-color);
+	border-radius: var(--radius-sm);
+	background: var(--bg-muted);
+	font-size: 13px;
+}
+
+.brightfix-ui .brightfix-cleanup-h {
+	margin-bottom: 4px;
+	color: var(--text-main);
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.brightfix-ui .brightfix-cleanup-note {
+	margin-top: 6px;
+	color: var(--text-muted);
+	font-size: 12px;
+}
+
+.brightfix-ui .brightfix-cleanup-nums {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+	gap: 8px;
+}
+
+.brightfix-ui .brightfix-cleanup-num {
+	padding: 8px 10px;
+	border-radius: var(--radius-sm);
+	background: var(--bg-muted);
+}
+
+.brightfix-ui .brightfix-cleanup-num .l {
+	color: var(--text-muted);
+	font-size: 12px;
+}
+
+.brightfix-ui .brightfix-cleanup-num .n {
+	color: var(--text-main);
+	font-size: 18px;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+
+.brightfix-ui .brightfix-cleanup .brightfix-citems {
+	padding: 6px 10px;
+	border: 1px solid var(--border-color);
+	border-radius: var(--radius-sm);
+	background: #fff;
+}
+
+.brightfix-ui .brightfix-cleanup-keep {
+	padding-top: 10px;
+	border-top: 1px solid var(--border-color);
+	font-size: 13px;
+}
+
+.brightfix-ui .brightfix-keep-rule {
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.brightfix-ui .brightfix-keep-more {
+	margin: 6px 0 0 24px;
+}
+
+.brightfix-ui .brightfix-cleanup-ruleline {
+	color: var(--text-body);
+	font-size: 13px;
+}
+
+.brightfix-ui .brightfix-rules {
+	display: grid;
+	gap: 12px;
+}
+
+.brightfix-ui .brightfix-rule-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.brightfix-ui .brightfix-rule-head .t {
+	color: var(--text-main);
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.brightfix-ui .brightfix-rule-state {
+	padding: 1px 8px;
+	border-radius: var(--radius-pill);
+	font-size: 11px;
+	font-weight: 600;
+}
+
+.brightfix-ui .brightfix-rule-state.on {
+	background: var(--success-soft);
+	color: var(--success-ink);
+}
+
+.brightfix-ui .brightfix-rule-state.paused {
+	background: var(--bg-muted);
+	color: var(--text-muted);
+}
+
+.brightfix-ui .brightfix-rule-act {
+	margin-left: auto;
+	color: var(--text-muted);
+	font-size: 13px;
+}
+
+.brightfix-ui .brightfix-rule-what {
+	margin: 4px 0;
+	color: var(--text-body);
+	font-size: 13px;
+}
+
+.brightfix-ui .brightfix-rule-out:not(:empty) {
+	margin-top: 8px;
+	font-size: 13px;
+}
+
+.brightfix-ui .brightfix-rule-form {
+	display: grid;
+	gap: 8px;
+	margin: 10px 0;
+	padding: 12px;
+	border: 1px solid var(--border-color);
+	border-radius: var(--radius-sm);
+	background: var(--bg-muted);
+}
+
+.brightfix-ui .brightfix-rule-row {
+	display: grid;
+	grid-template-columns: 170px minmax(0, 1fr);
+	gap: 2px 12px;
+	align-items: center;
+	font-size: 13px;
+}
+
+.brightfix-ui .brightfix-rule-row .l {
+	font-weight: 600;
+}
+
+.brightfix-ui .brightfix-rule-row .h {
+	grid-column: 2;
+	color: var(--text-muted);
+	font-size: 12px;
+}
+
+.brightfix-ui .brightfix-rule-row input[type="checkbox"] {
+	justify-self: start;
+}
+
+.brightfix-ui .brightfix-rule-err:not(:empty) {
+	color: var(--danger, #b91c1c);
+	font-size: 13px;
+}
+
+@media (max-width: 600px) {
+	.brightfix-ui .brightfix-rule-row {
+		grid-template-columns: 1fr;
+	}
+
+	.brightfix-ui .brightfix-rule-row .h {
+		grid-column: 1;
+	}
+}
+
+.wp-core-ui .brightfix-ui .button.brightfix-danger-text,
+.brightfix-ui .button.brightfix-danger-text {
+	color: var(--danger-ink);
+}
+
+.brightfix-ui .brightfix-citem-why {
+	margin-top: 2px;
+	color: var(--warn-ink);
+	font-size: 12px;
+}
+
+/* "After this clean-up": keep as a rule, or just this once (2.7.2). */
+.brightfix-ui .brightfix-keep-choice {
+	margin: 0;
+	padding: 10px 12px;
+	border: 1px solid var(--primary);
+	border-radius: var(--radius-sm);
+	background: var(--primary-soft);
+}
+
+.brightfix-ui .brightfix-keep-choice legend {
+	padding: 0 4px;
+}
+
+.brightfix-ui .brightfix-keep-opt {
+	display: block;
+	margin: 4px 0;
+	font-size: 13px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.brightfix-ui .brightfix-keep-opt .brightfix-cleanup-note {
+	display: block;
+	margin: 0 0 0 22px;
+	font-weight: 400;
+}
+
+/* ------------------------------------------- Loading placeholders and button spinners (2.7.4) */
+@keyframes brightfixshimmer {
+	0% { background-position: -300px 0; }
+	100% { background-position: 300px 0; }
+}
+
+.brightfix-ui .brightfix-skel {
+	display: grid;
+	gap: 12px;
+	padding: 4px 0;
+}
+
+.brightfix-ui .brightfix-skel-item {
+	display: grid;
+	gap: 8px;
+	padding: 14px 16px;
+	border: 1px solid var(--border-color);
+	border-radius: var(--radius);
+	background: var(--bg-card);
+}
+
+.brightfix-ui .brightfix-skel-chat .brightfix-skel-item {
+	max-width: 80%;
+	border: 0;
+	background: var(--bg-muted);
+}
+
+.brightfix-ui .brightfix-skel-chat .brightfix-skel-item.is-user {
+	justify-self: end;
+	width: 45%;
+	background: var(--primary-soft);
+}
+
+.brightfix-ui .brightfix-skel-list {
+	gap: 6px;
+}
+
+.brightfix-ui .brightfix-skel-list .brightfix-skel-item {
+	padding: 10px 12px;
+	border: 0;
+	background: transparent;
+}
+
+.brightfix-ui .brightfix-skel-bar {
+	height: 10px;
+	border-radius: var(--radius-pill);
+	background: linear-gradient(90deg, #dfe5ec 0, #eef2f7 40%, #dfe5ec 80%);
+	background-size: 600px 100%;
+	animation: brightfixshimmer 1.2s linear infinite;
+}
+
+.brightfix-ui .is-loading {
+	pointer-events: none;
+	opacity: 0.85;
+}
+
+.brightfix-ui .brightfix-btn-spin {
+	display: inline-block;
+	width: 11px;
+	height: 11px;
+	margin-right: 6px;
+	border: 2px solid currentColor;
+	border-right-color: transparent;
+	border-radius: 50%;
+	vertical-align: -1px;
+	animation: brightfixspin 0.8s linear infinite;
+}
+
+.brightfix-ui .brightfix-btn-time {
+	font-variant-numeric: tabular-nums;
+	opacity: 0.8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.brightfix-ui .brightfix-skel-bar,
+	.brightfix-ui .brightfix-btn-spin {
+		animation: none;
+	}
+}
+
+/* Whole-tab loader: greys out the tab while its data loads (2.7.5). */
+.brightfix-ui .is-panel-loading {
+	position: relative;
+	min-height: 220px;
+}
+
+.brightfix-ui .brightfix-panel-loader {
+	position: absolute;
+	z-index: 20;
+	inset: 0;
+	display: flex;
+	align-items: flex-start;
+	justify-content: center;
+	padding-top: 80px;
+	border-radius: var(--radius);
+	background: rgba(241, 245, 249, 0.72);
+	backdrop-filter: grayscale(1);
+	cursor: progress;
+}
+
+.brightfix-ui .brightfix-panel-loader-box {
+	position: sticky;
+	top: 80px;
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	padding: 12px 18px;
+	border: 1px solid var(--border-color);
+	border-radius: var(--radius-pill);
+	background: var(--bg-card);
+	box-shadow: var(--shadow);
+	color: var(--text-main);
+	font-size: 14px;
+	font-weight: 600;
+}
+
+/* "+ New rule" (2.7.6) */
+.brightfix-ui .brightfix-panel > .brightfix-rule-form {
+	margin-top: 12px;
+	background: var(--bg-card);
+}
